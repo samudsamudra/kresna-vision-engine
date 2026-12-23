@@ -53,3 +53,13 @@ Hijau menunjukkan aktivitas normal atau pemulihan, kuning menandai kondisi yang 
 - [Batasan dan rencana validasi](ROADMAP.md)
 
 Log event dan ekspor frame metadata bersifat opt-in. Batasi akses berkas riset dan retensinya. Zona ignore hanya menyaring event. Jangan lakukan port forwarding RTSP. Periksa [lisensi Ultralytics](https://www.ultralytics.com/license) sebelum distribusi dan penggunaan lebih lanjut.
+
+## Lisensi dan izin penggunaan
+
+Copyright (C) 2026 samudsamudra. Kode dan dokumentasi asli KRESNA Vision Engine dilisensikan dengan **GNU Affero General Public License versi 3 (AGPL-3.0-only)**. Teks lengkap tersedia di [LICENSE](LICENSE). Pilihan ini selaras dengan penggunaan [Ultralytics YOLO](https://www.ultralytics.com/license) pada proyek riset terbuka ini.
+
+Anda boleh menggunakan, mempelajari, memodifikasi dan mendistribusikan proyek ini, termasuk untuk penggunaan komersial, selama memenuhi ketentuan AGPL-3.0. Saat mendistribusikan kode atau hasil modifikasi, pertahankan pemberitahuan hak cipta dan lisensi, sertakan lisensi, tandai perubahan, serta sediakan corresponding source sesuai ketentuannya. Jika versi yang Anda modifikasi melayani pengguna melalui jaringan, tawarkan akses ke corresponding source versi tersebut sesuai Pasal 13.
+
+Perangkat lunak disediakan tanpa jaminan apa pun, termasuk jaminan kelayakan jual atau kesesuaian untuk tujuan tertentu, sejauh diizinkan hukum. Lihat ketentuan jaminan dan tanggung jawab pada LICENSE.
+
+Dependensi, bobot model dan materi pihak ketiga tetap tunduk pada lisensi pemiliknya masing-masing. Bobot YOLO diunduh terpisah dan tidak disertakan dalam repositori. Lisensi proyek ini tidak memberikan hak atas rekaman, dataset, identitas atau akses kamera pihak lain. Pengguna wajib memperoleh izin yang diperlukan untuk kamera dan data yang digunakan. Untuk penggunaan Ultralytics dalam produk tertutup, periksa opsi Enterprise langsung kepada pemiliknya.
