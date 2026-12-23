@@ -1,0 +1,8 @@
+-r requirements-raw.txt
+# setup.ps1 installs the selected PyTorch wheel from its official index first.
+# Public version constraints accept the official +cpu and +cu130 variants.
+torch==2.13.0
+torchvision==0.28.0
+ultralytics==8.4.254
+lap==0.5.14
+sahi==0.16.0

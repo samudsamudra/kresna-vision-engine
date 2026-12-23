@@ -1,0 +1,7 @@
+{
+  "duration_s": 60,
+  "events": [
+    {"id": "1-1-7", "type": "FALL", "start": 11.5, "end": 23.5},
+    {"id": "1-2-9", "type": "POSSIBLE_DISTRESS_GESTURE", "start": 36, "end": 43}
+  ]
+}

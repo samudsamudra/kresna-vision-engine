@@ -1,0 +1,4 @@
+# Direct runtime dependencies for capture, configuration and display.
+numpy==2.5.1
+opencv-python==4.14.0.94
+python-dotenv==1.2.4

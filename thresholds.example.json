@@ -1,0 +1,17 @@
+{
+  "min_conf": 0.5,
+  "window_s": 6.0,
+  "expiry_s": 2.0,
+  "gap_s": 0.6,
+  "fall_s": 1.0,
+  "drop": 0.52,
+  "tilt": 50,
+  "monitor_s": 0.45,
+  "alert_s": 2.0,
+  "still_s": 5.0,
+  "still_speed": 0.2,
+  "wave_span": 0.42,
+  "wave_s": 3.0,
+  "sos_turns": 5,
+  "sos_s": 1.0
+}

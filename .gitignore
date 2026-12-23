@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+.venv/
+.venv-ai/
+__pycache__/
+.pytest_cache/
+*.pyc
+*.pt
+runs/
+recordings/
+.venv-ai/
+
+*.jsonl
+*.zip
+bench-*.json

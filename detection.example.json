@@ -1,0 +1,7 @@
+{
+  "images": [
+    {"file": "frames/001.jpg", "sequence": "A", "time": 0, "boxes": [[50, 20, 72, 55, 0], [100, 42, 200, 128, 2]]},
+    {"file": "frames/002.jpg", "sequence": "A", "time": 0.1, "boxes": [[53, 21, 75, 56, 0], [110, 42, 210, 128, 2]]},
+    {"file": "frames/empty.png", "boxes": []}
+  ]
+}
