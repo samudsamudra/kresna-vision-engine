@@ -1,0 +1,2 @@
+# Install after the selected raw or full runtime profile.
+pytest==9.2.0
