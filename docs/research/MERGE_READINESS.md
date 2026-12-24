@@ -6,13 +6,13 @@ The evaluation is a synthetic proof of concept. Maintainers should inspect compa
 
 | Review requirement | Evidence / remaining limit |
 | --- | --- |
-| Comparative methods | M0-M5 and M7 mathematical implementations; M6 training infrastructure pending real labels |
-| Ablation | A0-A6 cumulative component comparison; synthetic only |
-| False alarms | Per-scenario/error artifacts; validate normal activities on recordings later |
-| Missed events | Report FN alongside matched TTFA, including missing sensors |
-| TTFA | Sample-clock simulation, not camera-to-operator time |
-| Compute | Fusion update measurements only; exclude model/video costs |
-| Regression | Baseline 74 passing; final result recorded in TEST_REPORT |
+| Comparative methods | M3/M4 F1 .842 exceed M7 .828, with more false alarms; M6 pending real labels |
+| Ablation | A2 worsens precision/latency; A5 hierarchy has no added recognition benefit; A6 reduces false alarms |
+| False alarms | M7 one unmatched alarm in S22; 11.54/hour extrapolated from 312 seconds; negative recording FPR .10 |
+| Missed events | M7 misses 4/16 events: S06, S08, S10, S11; see BENCHMARK_REPORT |
+| TTFA | M7 median 1.25 s/P95 1.95 s among matched events; sample clock only |
+| Compute | M7 mean .312 ms/P95 .395 ms under allocation tracing; exclude model/video costs |
+| Regression | Baseline 74 passing; final full suite 161 passing in 15.90 s; see TEST_REPORT |
 | Risks | Uncalibrated quality, correlation, association, thresholds and domain shift |
 | Evidence for/against effectiveness | Synthetic changes describe behavior; no field effectiveness claim is supported |
 | Recommendation | Preserve laboratory isolation; no deployment algorithm chosen from synthetic accuracy alone |
