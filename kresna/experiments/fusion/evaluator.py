@@ -49,6 +49,8 @@ def evaluate(name, scenarios, config=None, trace=False, model=None):
     alarms, so pre/post-event errors on positive recordings remain visible.
     Repeated matched alerts count as duplicates, not additional true positives.
     """
+    for scenario in scenarios:
+        validate_annotations(scenario)
     tp = fn = fp = tn = false_alarms = duplicate = emitted = transitions = 0
     matched_escalations = matched_reminders = 0
     latencies, costs, recovery, rows, cases, per_scenario = [], [], [], [], [], []
@@ -56,7 +58,6 @@ def evaluate(name, scenarios, config=None, trace=False, model=None):
     wall_start, cpu_start = time.perf_counter(), time.process_time()
     tracemalloc.start()
     for scenario in scenarios:
-        validate_annotations(scenario)
         engine = make_algorithm(name, config, model=model) if model else make_algorithm(name, config)
         alerts, previous, incident_scores = {}, {}, {}
         notification_levels, notification_kinds = {}, {}
