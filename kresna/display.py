@@ -26,7 +26,7 @@ def render(packet, outcome, pipeline, config, fps, device, status, native=False)
     canvas = np.full((height + 144, max(960, width), 3), INK, np.uint8)
     left = (canvas.shape[1] - width) // 2
     image = canvas[64:64 + height, left:left + width]
-    cv2.resize(packet.image, (width, height), dst=image)
+    cv2.resize(outcome.image if native else packet.image, (width, height), dst=image)
 
     def xy(point):
         return round(point[0] * scale), round(point[1] * scale)
@@ -50,7 +50,7 @@ def render(packet, outcome, pipeline, config, fps, device, status, native=False)
         item = pipeline.analysis.get(pose.track_id)
         tint = color(item) if pipeline.behavior else (255, 210, 80)
         a, b = xy(pose.box[:2]), xy(pose.box[2:])
-        if args.boxes:
+        if args.boxes and not outcome.objects_overlay:
             cv2.rectangle(image, a, b, tint, 2)
         if item and args.trajectory and len(item.trail) > 1:
             cv2.polylines(image, [np.int32(list(map(xy, item.trail)))], False, tint, 2, cv2.LINE_AA)
@@ -61,7 +61,9 @@ def render(packet, outcome, pipeline, config, fps, device, status, native=False)
                     cv2.line(image, joints[i], joints[j], tint, 2, cv2.LINE_AA)
             for p in joints.values():
                 cv2.circle(image, p, 3, WHITE, -1, cv2.LINE_AA)
-        lines = [f'#{pose.track_id if pose.track_id is not None else "?"}']
+        if outcome.objects_overlay and item is None:
+            continue  # detector already rendered class, confidence, track ID and box
+        lines = ['' if outcome.objects_overlay else f'#{pose.track_id if pose.track_id is not None else "?"}']
         if item:
             lines[0] += f'  {item.posture}  {item.score:.2f}'
             lines.append(item.state)

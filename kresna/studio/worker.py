@@ -9,6 +9,7 @@ from PySide6.QtGui import QImage
 from ..capture import CameraWorker, Frame, open_capture
 from ..pipeline import Pipeline
 from ..vision import VisionEngine
+from ..hybrid import HybridEngine
 from .fusion import BehaviorFusion
 
 
@@ -17,11 +18,11 @@ class ResearchWorker(QThread):
     error = Signal(str)
 
     def __init__(self, config, mode, tracker, fusion_module=None, fusion_name='Off',
-                 engine_factory=VisionEngine, parent=None):
+                 engine_factory=None, parent=None):
         super().__init__(parent)
         self.config, self.mode, self.tracker = config, mode, tracker
         self.fusion_module, self.fusion_name = fusion_module, fusion_name
-        self.engine_factory = engine_factory
+        self.engine_factory = engine_factory or (HybridEngine if mode == 'hybrid' else VisionEngine)
         self._stop, self._resume, self._lock = Event(), Event(), Lock()
         self._resume.set()
         self._latest = None
@@ -46,10 +47,10 @@ class ResearchWorker(QThread):
             from ..display import render
             self.status.emit('Loading model and opening source…')
             engine = self.engine_factory(self.config, self.mode, tracker=self.tracker)
-            args = SimpleNamespace(mode=self.mode, thresholds=None, zones=None, event_log=None,
+            args = SimpleNamespace(mode='behavior' if self.mode == 'hybrid' else self.mode, thresholds=None, zones=None, event_log=None,
                 cooldown=10., frames=None, events_stdout=False, roi=False, boxes=True,
                 skeleton=True, trajectory=False)
-            pipeline = Pipeline(args, self.config) if self.mode in ('pose', 'behavior') else None
+            pipeline = Pipeline(args, self.config) if self.mode in ('pose', 'behavior', 'hybrid') else None
             fusion = BehaviorFusion(self.fusion_module, self.fusion_name) if self.fusion_name != 'Off' else None
             start, last_output = monotonic(), None
             last_seq = 0
@@ -104,7 +105,10 @@ class ResearchWorker(QThread):
                 actual_fps = 1 / (now - last_output) if last_output is not None else None
                 last_output = now
                 if pipeline:
-                    pipeline.update(packet, outcome, start)
+                    if outcome.pose_updated:
+                        pipeline.update(packet, outcome, start)
+                    else:
+                        pipeline.analysis = {}  # preserve history, expose no stale pose scores
                     image = render(packet, outcome, pipeline, self.config, actual_fps or 0.,
                                    engine.device_label, 'online', native=True)
                 else:
@@ -118,6 +122,8 @@ class ResearchWorker(QThread):
                 metrics = dict(fps=actual_fps, latency=outcome.elapsed_ms, objects=outcome.objects,
                                tracked=outcome.tracked, device=engine.device_label,
                                resolution=f'{qimage.width()} × {qimage.height()}', behavior=scores, fusion=rows)
+                metrics['pose_updated'] = outcome.pose_updated
+                metrics['classes'] = tuple(sorted({d.name for d in outcome.detections}))
                 with self._lock:
                     self._latest = qimage, metrics
                 self.processed += 1

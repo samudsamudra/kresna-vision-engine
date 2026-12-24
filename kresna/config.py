@@ -30,8 +30,11 @@ class Config:
     webcam: int | None = None
     pose_model: str = 'yolo11n-pose.pt'
     fp16: bool = False
+    pose_interval: int = 3
 
     def __post_init__(self) -> None:
+        if type(self.pose_interval) is not int or not 1 <= self.pose_interval <= 120:
+            raise ConfigurationError('Pose interval must be an integer from 1 to 120 processed frames.')
         if self.webcam is not None:
             if self.video is not None or self.webcam < 0:
                 raise ConfigurationError('Use one source and a nonnegative webcam index.')

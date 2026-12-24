@@ -16,6 +16,15 @@ class InferenceError(RuntimeError):
 
 
 @dataclass(frozen=True)
+class Detection:
+    box: tuple[float, float, float, float]
+    confidence: float
+    class_id: int
+    track_id: int | None
+    name: str
+
+
+@dataclass(frozen=True)
 class Inference:
     image: Any
     persons: int
@@ -24,6 +33,21 @@ class Inference:
     objects: int = 0
     poses: tuple = ()
     tracker_session: int = 0
+    detections: tuple = ()
+    pose_updated: bool = True
+    objects_overlay: bool = False
+
+
+def extract_detections(result):
+    boxes = result.boxes
+    if boxes is None or not len(boxes) or any(not hasattr(boxes, k) for k in ('xyxy', 'conf', 'cls')):
+        return ()
+    coords, scores, classes = (getattr(boxes, k).cpu().tolist() for k in ('xyxy', 'conf', 'cls'))
+    ids = boxes.id.cpu().tolist() if boxes.id is not None else [None] * len(boxes)
+    names = getattr(result, 'names', {})
+    return tuple(Detection(tuple(box), float(score), int(cls), int(i) if i is not None else None,
+                           names[int(cls)] if int(cls) in names else str(int(cls)))
+                 for box, score, cls, i in zip(coords, scores, classes, ids, strict=True))
 
 
 def extract_poses(result):
@@ -101,6 +125,8 @@ class VisionEngine:
             self.model = self.factory(self.config.pose_model if self.pose else self.config.model)
             if self.pose and getattr(self.model, 'task', 'pose') != 'pose':
                 raise ValueError('Select a pose checkpoint')
+            if not self.pose and getattr(self.model, 'task', 'detect') != 'detect':
+                raise ConfigurationError('Detection/Tracking requires an object detection checkpoint, not a person-only pose checkpoint.')
             self.tracker_session += 1
         self.session = frame.session
         options = dict(source=frame.image, device=self.device, imgsz=self.config.imgsz,
@@ -111,6 +137,8 @@ class VisionEngine:
             options['classes'] = [0]
             if self.config.fp16 and self.device != 'cpu':
                 options['quantize'] = 16
+        elif self.config.fp16 and self.device != 'cpu':
+            options['quantize'] = 16
         start = perf_counter()
         if self.mode != 'detect':
             result = self.model.track(**options, persist=True, tracker=self.tracker)[0]
@@ -124,7 +152,8 @@ class VisionEngine:
         ids = getattr(boxes, 'id', None)
         poses = extract_poses(result) if self.pose else ()
         return Inference(result.plot() if render and not self.pose else frame.image, persons,
-                         len(ids) if ids is not None else 0, elapsed_ms, count, poses, self.tracker_session)
+                         len(ids) if ids is not None else 0, elapsed_ms, count, poses, self.tracker_session,
+                         extract_detections(result))
 
     def process(self, frame: Frame, render: bool = True) -> Inference:
         try:

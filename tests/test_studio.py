@@ -68,7 +68,7 @@ def test_build_native_config_and_model_validation(video, tmp_path):
     model.touch()
     config = build_config(str(video), str(model), 'track', .4, 1280, 'cuda')
     assert config.video == video and config.imgsz == 1280 and config.device == 'cuda'
-    assert config.classes is None
+    assert config.classes == (0, 1, 2, 3, 5, 7)
     with pytest.raises(ValueError):
         build_config(str(video), str(model), 'track', .4, 641, 'auto')
     with pytest.raises(ValueError, match='checkpoint'):
@@ -197,7 +197,7 @@ def test_gui_remains_responsive_during_worker_and_close(app, video, tmp_path, mo
     model = tmp_path / 'trusted.pt'
     model.touch()
     window = StudioWindow(model=model)
-    window.mode.setCurrentText('track')
+    window.mode.setCurrentIndex(window.mode.findData('track'))
     window.source.setText(str(video))
     window.show()
     ticks = []
@@ -265,3 +265,52 @@ def test_fusion_uses_one_behavior_channel_without_fabricated_audio():
     assert not released  # short missing-track gap preserves temporal state
     adapter.update(7., 2, {}, 'pose.pt')
     assert released == ['studio-2-1-3']
+
+
+def test_hybrid_worker_only_updates_behavior_on_fresh_pose_frames(app, video, monkeypatch):
+    from dataclasses import replace
+    import kresna.studio.worker as worker_module
+    from kresna.pipeline import Pipeline
+    updates, fusion_inputs = [], []
+    class SpyPipeline(Pipeline):
+        def update(self, packet, outcome, start):
+            updates.append(packet.sequence)
+            super().update(packet, outcome, start)
+    class SampledEngine(FakeEngine):
+        def process(self, packet, render=True):
+            return replace(super().process(packet, render),
+                           pose_updated=(packet.sequence - 1) % 3 == 0, objects_overlay=True)
+    class SpyFusion:
+        def __init__(self, *args):
+            pass
+        def update(self, t, session, analysis, model):
+            fusion_inputs.append(dict(analysis))
+            return {}
+    monkeypatch.setattr(worker_module, 'Pipeline', SpyPipeline)
+    monkeypatch.setattr(worker_module, 'BehaviorFusion', SpyFusion)
+    worker = ResearchWorker(Config('', video=video), 'hybrid', 'bytetrack.yaml',
+        fusion_module=object(), fusion_name='M7', engine_factory=SampledEngine)
+    worker.start()
+    try:
+        until(app, lambda: not worker.isRunning())
+        assert updates == [1, 4, 7, 10, 13, 16]
+        assert worker.processed == 16
+        assert all(not entries for entries in fusion_inputs)  # no people, no emergency evidence
+    finally:
+        worker.stop()
+        assert worker.wait(4000)
+
+
+def test_hybrid_gui_defaults_are_separate_models_and_road_classes(app):
+    window = StudioWindow()
+    try:
+        assert window.mode.currentData() == 'hybrid'
+        assert window.model.text() == 'yolo11s.pt'
+        assert window.pose_model.text() == 'yolo11n-pose.pt'
+        assert window.resolution.value() == 960 and window.confidence.value() == .25
+        assert window.pose_interval.value() == 3
+        assert window.device.currentText() == 'cuda'
+        assert {window.mode.itemText(i) for i in range(window.mode.count())} >= {
+            'Detection', 'Tracking', 'Pose', 'Hybrid'}
+    finally:
+        window.close()

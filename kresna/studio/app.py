@@ -3,7 +3,7 @@ from pathlib import Path
 
 from PySide6.QtCore import Qt, QTimer, QUrl
 from PySide6.QtGui import QDesktopServices, QFontDatabase, QPixmap
-from PySide6.QtWidgets import (QApplication, QComboBox, QDoubleSpinBox, QFileDialog,
+from PySide6.QtWidgets import (QApplication, QCheckBox, QComboBox, QDoubleSpinBox, QFileDialog,
     QFormLayout, QHBoxLayout, QLabel, QLineEdit, QMainWindow, QPushButton,
     QScrollArea, QSizePolicy, QSpinBox, QSplitter, QVBoxLayout, QWidget)
 
@@ -12,7 +12,7 @@ from .worker import ResearchWorker
 
 
 class StudioWindow(QMainWindow):
-    def __init__(self, fusion_module=None, model=None):
+    def __init__(self, fusion_module=None, model=None, pose_model=None):
         super().__init__()
         # Qt's offscreen Windows backend has no system font database by default.
         # Register the installed OS font only when no fonts are discoverable.
@@ -60,14 +60,27 @@ class StudioWindow(QMainWindow):
         splitter.addWidget(self.video)
         panel = QWidget()
         panel.setObjectName('settings')
-        panel.setMaximumWidth(340)
         form = QFormLayout(panel)
         form.setVerticalSpacing(10)
         self.mode = QComboBox()
-        self.mode.addItems(['behavior', 'pose', 'track', 'detect'])
-        self.model = QLineEdit(str(model or 'yolo11n-pose.pt'))
+        for label, value in [('Detection', 'detect'), ('Tracking', 'track'), ('Pose', 'pose'),
+                             ('Hybrid', 'hybrid'), ('Behavior', 'behavior')]:
+            self.mode.addItem(label, value)
+        self.mode.setCurrentIndex(self.mode.findData('hybrid'))
+        self.model = QLineEdit(str(model or 'yolo11s.pt'))
         self.model_button = QPushButton('Choose trusted .pt')
         self.model_button.clicked.connect(self.choose_model)
+        self.pose_model = QLineEdit(str(pose_model or 'yolo11n-pose.pt'))
+        self.pose_button = QPushButton('Choose pose .pt')
+        self.pose_button.clicked.connect(self.choose_pose_model)
+        self.classes = QLineEdit('0,1,2,3,5,7')
+        self.classes.setToolTip('Comma-separated COCO names or IDs: 0,1,2,3,5,7. Person must be enabled for Hybrid human pose analysis.')
+        self.pose_interval = QSpinBox()
+        self.pose_interval.setRange(1, 120)
+        self.pose_interval.setValue(3)
+        self.pose_interval.setToolTip('Hybrid pose sampling interval in processed frames; detection/tracking still runs every frame. Skipped pose frames produce no new behavioral evidence.')
+        self.fp16 = QCheckBox('FP16 on CUDA')
+        self.fp16.setChecked(True)
         self.tracker = QComboBox()
         self.tracker.addItems(['ByteTrack', 'BoT-SORT'])
         self.confidence = QDoubleSpinBox()
@@ -77,19 +90,22 @@ class StudioWindow(QMainWindow):
         self.resolution = QSpinBox()
         self.resolution.setRange(32, 4096)
         self.resolution.setSingleStep(32)
-        self.resolution.setValue(640)
+        self.resolution.setValue(960)
         self.device = QComboBox()
         self.device.addItems(['auto', 'cuda', 'cpu'])
+        self.device.setCurrentText('cuda')
         self.fusion = QComboBox()
         self.fusion.addItem('Off')
         if fusion_module is not None:
             for name, label in [('M0', 'Visual only'), ('M1', 'Audio only'), ('M2', 'Linear'),
                                 ('M3', 'Maximum'), ('M4', 'Noisy-OR'), ('M5', 'Adaptive'), ('M7', 'ARETA')]:
                 self.fusion.addItem(f'{name} · {label}', name)
-        self.fusion.setToolTip('Optional separately supplied experimental package. Behavior mode supplies V only; T/A/K remain missing.')
-        for label, widget in [('Mode', self.mode), ('Model file', self.model), ('', self.model_button),
+        self.fusion.setToolTip('Optional experimental package. Hybrid/Behavior supplies fresh human behavioral V only; vehicles never create emergency evidence.')
+        for label, widget in [('Mode', self.mode), ('Detection model', self.model), ('', self.model_button),
+                              ('Pose model', self.pose_model), ('', self.pose_button), ('Object classes', self.classes),
                               ('Tracker', self.tracker), ('Confidence', self.confidence),
-                              ('Inference size', self.resolution), ('Device', self.device),
+                              ('Inference size', self.resolution), ('Pose every N', self.pose_interval),
+                              ('Device', self.device), ('Precision', self.fp16),
                               ('Fusion', self.fusion)]:
             form.addRow(label, widget)
         self.fusion_note = QLabel('Fusion package available · opt-in' if fusion_module else
@@ -100,14 +116,27 @@ class StudioWindow(QMainWindow):
         self.metrics = QLabel('FPS —   ·   Latency —\nObjects —   ·   Tracked —\nDevice —   ·   Source pixels —')
         self.metrics.setWordWrap(True)
         self.metrics.setObjectName('metrics')
-        form.addRow(self.metrics)
         self.indications = QLabel('Behavior / fusion indications: unavailable until observed.\nAudio and keywords: unavailable.')
         self.indications.setWordWrap(True)
         indications_scroll = QScrollArea()
         indications_scroll.setWidgetResizable(True)
         indications_scroll.setWidget(self.indications)
-        form.addRow(indications_scroll)
-        splitter.addWidget(panel)
+        indications_scroll.setMinimumHeight(110)
+        indications_scroll.setMaximumHeight(180)
+        settings_scroll = QScrollArea()
+        settings_scroll.setWidgetResizable(True)
+        settings_scroll.setWidget(panel)
+        settings_scroll.setMinimumWidth(330)
+        settings_scroll.setMaximumWidth(400)
+        side = QWidget()
+        side.setMinimumWidth(330)
+        side.setMaximumWidth(400)
+        side_layout = QVBoxLayout(side)
+        side_layout.setContentsMargins(8, 0, 0, 0)
+        side_layout.addWidget(settings_scroll, 1)
+        side_layout.addWidget(self.metrics)
+        side_layout.addWidget(indications_scroll)
+        splitter.addWidget(side)
         splitter.setStretchFactor(0, 1)
         splitter.splitterMoved.connect(lambda *_: self.fit_preview())
         layout.addWidget(splitter, 1)
@@ -182,6 +211,7 @@ class StudioWindow(QMainWindow):
 
     def controls(self, running):
         for widget in (self.source, self.browse, self.mode, self.model, self.model_button,
+                       self.pose_model, self.pose_button, self.classes, self.pose_interval, self.fp16,
                        self.tracker, self.confidence, self.resolution, self.device, self.fusion):
             widget.setEnabled(not running)
         self.start.setEnabled(not running or self.paused)
@@ -199,6 +229,11 @@ class StudioWindow(QMainWindow):
         if value:
             self.model.setText(value)
 
+    def choose_pose_model(self):
+        value, _ = QFileDialog.getOpenFileName(self, 'Choose trusted human pose checkpoint', '', 'YOLO checkpoint (*.pt)')
+        if value:
+            self.pose_model.setText(value)
+
     def open_youtube(self):
         try:
             if source_kind(self.source.text()) != 'youtube':
@@ -215,11 +250,14 @@ class StudioWindow(QMainWindow):
                 self.toggle_pause()
             return
         try:
-            config = build_config(self.source.text(), self.model.text(), self.mode.currentText(),
-                                  self.confidence.value(), self.resolution.value(), self.device.currentText())
+            mode = self.mode.currentData()
+            config = build_config(self.source.text(), self.model.text(), mode,
+                self.confidence.value(), self.resolution.value(), self.device.currentText(),
+                pose_model=self.pose_model.text(), classes=self.classes.text(),
+                pose_interval=self.pose_interval.value(), fp16=self.fp16.isChecked())
             fusion_name = self.fusion.currentData() or 'Off'
-            if fusion_name != 'Off' and self.mode.currentText() != 'behavior':
-                raise ValueError('Fusion requires Behavior mode, which supplies measured behavioral evidence.')
+            if fusion_name != 'Off' and mode not in ('behavior', 'hybrid'):
+                raise ValueError('Fusion requires Hybrid or Behavior mode with fresh human behavioral evidence.')
         except ValueError as exc:
             self.status.setText(str(exc))
             return
@@ -232,7 +270,7 @@ class StudioWindow(QMainWindow):
         self.video.setText('Opening source and loading inference…')
         self.metrics.setText('Waiting for measured inference metrics…')
         self.indications.setText('No observations yet. Audio and keywords unavailable.')
-        self.worker = ResearchWorker(config, self.mode.currentText(),
+        self.worker = ResearchWorker(config, mode,
             'bytetrack.yaml' if self.tracker.currentIndex() == 0 else 'botsort.yaml',
             self.fusion_module, fusion_name, parent=self)
         self.worker.status.connect(self.status.setText)
@@ -296,6 +334,10 @@ class StudioWindow(QMainWindow):
             f"Objects {metrics['objects']}  ·  Tracked {metrics['tracked']}\n"
             f"{metrics['device']}  ·  Source pixels {metrics['resolution']}")
         lines = ['Experimental indications · human review', 'Audio / keywords: unavailable']
+        if metrics.get('classes'):
+            lines.append('Detected: ' + ', '.join(metrics['classes']))
+        if not metrics.get('pose_updated', True):
+            lines.append('Pose not sampled this frame; no new behavioral evidence.')
         for track, row in metrics['behavior'].items():
             lines.append(f"Track {track}: behavior {row['score']:.2f} · {row['state']}")
         for track, row in metrics['fusion'].items():
