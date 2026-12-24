@@ -204,6 +204,18 @@ def test_escalation_bypasses_cooldown():
     assert not algorithm.update(bundle(.2, (.9,)*4)).alert_emitted
 
 
+def test_transient_recovery_cannot_retrigger_same_incident_during_cooldown():
+    algorithm = make_algorithm('M7', FusionConfig(temporal=False, override=False,
+                                                persistence=0., cooldown=10.))
+    assert algorithm.update(bundle(scores=(.7,)*4)).alert_emitted
+    assert algorithm.update(bundle(.1, (.1,)*4)).decision == 'RESOLVED'
+    same_incident = algorithm.update(bundle(.2, (.7,)*4))
+    assert same_incident.decision == 'REVIEW_REQUIRED'
+    assert not same_incident.alert_emitted
+    assert algorithm.update(bundle(.2, (.7,)*4, incident='independent')).alert_emitted
+    assert algorithm.update(bundle(10.1, (.7,)*4)).alert_emitted
+
+
 def test_hierarchical_group_formula_and_effective_weights():
     config = FusionConfig(temporal=False, override=False, hierarchical=True)
     result = make_algorithm('M7', config).update(bundle())
