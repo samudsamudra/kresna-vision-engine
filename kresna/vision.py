@@ -74,9 +74,12 @@ def resolve_device(preference: str, torch_module: Any = None) -> str | int:
 
 class VisionEngine:
     def __init__(self, config: Config, mode: str, model_factory: Callable | None = None,
-                 device: str | int | None = None) -> None:
+                 device: str | int | None = None, tracker: str = 'bytetrack.yaml') -> None:
         if mode not in ('detect', 'track', 'pose', 'behavior'):
             raise ValueError('Unsupported vision mode')
+        if tracker not in ('bytetrack.yaml', 'botsort.yaml'):
+            raise ValueError('Unsupported tracker')
+        self.tracker = tracker
         if model_factory is None:
             from ultralytics import YOLO
             model_factory = YOLO
@@ -110,7 +113,7 @@ class VisionEngine:
                 options['quantize'] = 16
         start = perf_counter()
         if self.mode != 'detect':
-            result = self.model.track(**options, persist=True, tracker='bytetrack.yaml')[0]
+            result = self.model.track(**options, persist=True, tracker=self.tracker)[0]
         else:
             result = self.model.predict(**options)[0]
         elapsed_ms = (perf_counter() - start) * 1000

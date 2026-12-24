@@ -1,0 +1,2 @@
+# Install after requirements.txt; Qt Core/Gui/Widgets without WebEngine.
+PySide6-Essentials>=6.8,<7

@@ -18,10 +18,10 @@ def color(item):
     return GREEN
 
 
-def render(packet, outcome, pipeline, config, fps, device, status):
+def render(packet, outcome, pipeline, config, fps, device, status, native=False):
     args = pipeline.args
     h, w = packet.image.shape[:2]
-    scale = min(1440 / w, 820 / h)
+    scale = 1. if native else min(1440 / w, 820 / h)
     width, height = round(w * scale), round(h * scale)
     canvas = np.full((height + 144, max(960, width), 3), INK, np.uint8)
     left = (canvas.shape[1] - width) // 2
@@ -77,4 +77,4 @@ def render(packet, outcome, pipeline, config, fps, device, status):
     for i, entry in enumerate(reversed(pipeline.recent)):
         line = f"#{entry['tracking_id']}   {entry['event_type']}   {entry['status']}   {entry['indication_score']:.2f}"
         label(canvas, line, 18+(i%2)*460, height+110+22*(i//2), AMBER, .43)
-    return canvas
+    return image.copy() if native else canvas

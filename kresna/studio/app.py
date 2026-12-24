@@ -1,0 +1,279 @@
+"""Small PySide6 window; all capture/model work remains in ResearchWorker."""
+from pathlib import Path
+
+from PySide6.QtCore import Qt, QTimer, QUrl
+from PySide6.QtGui import QDesktopServices, QFontDatabase, QPixmap
+from PySide6.QtWidgets import (QApplication, QComboBox, QDoubleSpinBox, QFileDialog,
+    QFormLayout, QHBoxLayout, QLabel, QLineEdit, QMainWindow, QPushButton,
+    QScrollArea, QSizePolicy, QSpinBox, QSplitter, QVBoxLayout, QWidget)
+
+from .sources import build_config, source_kind
+from .worker import ResearchWorker
+
+
+class StudioWindow(QMainWindow):
+    def __init__(self, fusion_module=None, model=None):
+        super().__init__()
+        # Qt's offscreen Windows backend has no system font database by default.
+        # Register the installed OS font only when no fonts are discoverable.
+        if not QFontDatabase.families():
+            import os
+            font = Path(os.environ.get('WINDIR', 'C:/Windows')) / 'Fonts/segoeui.ttf'
+            if font.is_file():
+                QFontDatabase.addApplicationFont(str(font))
+        self.fusion_module = fusion_module
+        self.worker = None
+        self.paused = self.closing = self.replaying = False
+        self.stopping = False
+        self.pixmap = None
+        self.setWindowTitle('KRESNA · Research Studio')
+        self.resize(1280, 820)
+        root = QWidget()
+        self.setCentralWidget(root)
+        layout = QVBoxLayout(root)
+        layout.setContentsMargins(22, 18, 22, 18)
+        title = QLabel('KRESNA  /  RESEARCH STUDIO')
+        title.setObjectName('title')
+        layout.addWidget(title)
+        layout.addWidget(QLabel('Vision experiments · Local processing · Human verification required'))
+        source_row = QHBoxLayout()
+        self.source = QLineEdit()
+        self.source.setPlaceholderText('Authorized RTSP URL, YouTube watch URL, or local MP4 path')
+        self.browse = QPushButton('Choose MP4')
+        self.youtube = QPushButton('Open YouTube')
+        self.browse.clicked.connect(self.choose_video)
+        self.youtube.clicked.connect(self.open_youtube)
+        source_row.addWidget(self.source, 1)
+        source_row.addWidget(self.browse)
+        source_row.addWidget(self.youtube)
+        layout.addLayout(source_row)
+        self.video = QLabel('Choose a source and trusted model, then press Start.')
+        self.video.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.video.setMinimumSize(480, 270)
+        self.video.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Ignored)
+        self.video.setObjectName('video')
+        self.video.setToolTip('Source pixels stay at native resolution. Preview scales proportionally to fit this window.')
+        splitter = QSplitter()
+        splitter.addWidget(self.video)
+        panel = QWidget()
+        panel.setMaximumWidth(340)
+        form = QFormLayout(panel)
+        self.mode = QComboBox()
+        self.mode.addItems(['behavior', 'pose', 'track', 'detect'])
+        self.model = QLineEdit(str(model or 'yolo11n-pose.pt'))
+        self.model_button = QPushButton('Choose trusted .pt')
+        self.model_button.clicked.connect(self.choose_model)
+        self.tracker = QComboBox()
+        self.tracker.addItems(['ByteTrack', 'BoT-SORT'])
+        self.confidence = QDoubleSpinBox()
+        self.confidence.setRange(.01, 1.)
+        self.confidence.setSingleStep(.05)
+        self.confidence.setValue(.25)
+        self.resolution = QSpinBox()
+        self.resolution.setRange(32, 4096)
+        self.resolution.setSingleStep(32)
+        self.resolution.setValue(640)
+        self.device = QComboBox()
+        self.device.addItems(['auto', 'cuda', 'cpu'])
+        self.fusion = QComboBox()
+        self.fusion.addItem('Off')
+        if fusion_module is not None:
+            for name, label in [('M0', 'Visual only'), ('M1', 'Audio only'), ('M2', 'Linear'),
+                                ('M3', 'Maximum'), ('M4', 'Noisy-OR'), ('M5', 'Adaptive'), ('M7', 'ARETA')]:
+                self.fusion.addItem(f'{name} · {label}', name)
+        self.fusion.setToolTip('Optional separately supplied experimental package. Behavior mode supplies V only; T/A/K remain missing.')
+        for label, widget in [('Mode', self.mode), ('Model file', self.model), ('', self.model_button),
+                              ('Tracker', self.tracker), ('Confidence', self.confidence),
+                              ('Inference size', self.resolution), ('Device', self.device),
+                              ('Fusion', self.fusion)]:
+            form.addRow(label, widget)
+        self.fusion_note = QLabel('Fusion package available · opt-in' if fusion_module else
+                                 'Fusion unavailable on stable main. Supply a trusted experimental package at launch.')
+        self.fusion_note.setWordWrap(True)
+        form.addRow(self.fusion_note)
+        self.metrics = QLabel('FPS —   ·   Latency —\nObjects —   ·   Tracked —\nDevice —   ·   Source pixels —')
+        self.metrics.setWordWrap(True)
+        form.addRow(self.metrics)
+        self.indications = QLabel('Behavior / fusion indications: unavailable until observed.\nAudio and keywords: unavailable.')
+        self.indications.setWordWrap(True)
+        indications_scroll = QScrollArea()
+        indications_scroll.setWidgetResizable(True)
+        indications_scroll.setWidget(self.indications)
+        form.addRow(indications_scroll)
+        splitter.addWidget(panel)
+        splitter.setStretchFactor(0, 1)
+        splitter.splitterMoved.connect(lambda *_: self.fit_preview())
+        layout.addWidget(splitter, 1)
+        buttons = QHBoxLayout()
+        self.start = QPushButton('Start')
+        self.pause = QPushButton('Pause')
+        self.stop = QPushButton('Stop')
+        self.replay = QPushButton('Replay')
+        for button, callback in [(self.start, self.start_run), (self.pause, self.toggle_pause),
+                                 (self.stop, self.stop_run), (self.replay, self.replay_run)]:
+            buttons.addWidget(button)
+            button.clicked.connect(callback)
+        buttons.addStretch()
+        layout.addLayout(buttons)
+        self.status = QLabel('Ready · YouTube uses browser playback and a local MP4 fallback for inference.')
+        self.status.setWordWrap(True)
+        layout.addWidget(self.status)
+        self.timer = QTimer(self)
+        self.timer.setInterval(33)
+        self.timer.timeout.connect(self.present)
+        self.timer.start()
+        self.controls(False)
+        self.setStyleSheet('''
+            QMainWindow, QWidget { background: #111923; color: #e5edf5; font-family: "Segoe UI"; font-size: 13px; }
+            QLabel#title { color: #78dcca; font-size: 21px; font-weight: 600; padding-bottom: 4px; }
+            QLabel#video { background: #080e15; border: 1px solid #2a3948; border-radius: 8px; color: #93a8bd; }
+            QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox { background: #1b2836; border: 1px solid #354859; padding: 7px; border-radius: 4px; }
+            QPushButton { background: #263d4e; border: 1px solid #365566; border-radius: 5px; padding: 9px 16px; }
+            QPushButton:hover { background: #315369; } QPushButton:disabled { color: #60717e; background: #18232d; }
+            QScrollArea { border: 0; } QToolTip { background: #263d4e; color: white; }
+        ''')
+
+    def controls(self, running):
+        for widget in (self.source, self.browse, self.mode, self.model, self.model_button,
+                       self.tracker, self.confidence, self.resolution, self.device, self.fusion):
+            widget.setEnabled(not running)
+        self.start.setEnabled(not running or self.paused)
+        self.pause.setEnabled(running)
+        self.stop.setEnabled(running)
+        self.replay.setEnabled(not running or bool(self.worker and self.worker.config.video))
+
+    def choose_video(self):
+        value, _ = QFileDialog.getOpenFileName(self, 'Choose authorized local video', '', 'MP4 video (*.mp4)')
+        if value:
+            self.source.setText(value)
+
+    def choose_model(self):
+        value, _ = QFileDialog.getOpenFileName(self, 'Choose trusted YOLO checkpoint', '', 'YOLO checkpoint (*.pt)')
+        if value:
+            self.model.setText(value)
+
+    def open_youtube(self):
+        try:
+            if source_kind(self.source.text()) != 'youtube':
+                raise ValueError('Enter an HTTPS YouTube watch URL to open it in your browser.')
+            if not QDesktopServices.openUrl(QUrl(self.source.text().strip())):
+                raise ValueError('Could not open the browser. Choose an authorized local MP4 instead.')
+            self.status.setText('YouTube opened in browser. Choose an authorized local MP4 for inference; no stream is extracted.')
+        except ValueError as exc:
+            self.status.setText(str(exc))
+
+    def start_run(self):
+        if self.worker and self.worker.isRunning():
+            if self.paused:
+                self.toggle_pause()
+            return
+        try:
+            config = build_config(self.source.text(), self.model.text(), self.mode.currentText(),
+                                  self.confidence.value(), self.resolution.value(), self.device.currentText())
+            fusion_name = self.fusion.currentData() or 'Off'
+            if fusion_name != 'Off' and self.mode.currentText() != 'behavior':
+                raise ValueError('Fusion requires Behavior mode, which supplies measured behavioral evidence.')
+        except ValueError as exc:
+            self.status.setText(str(exc))
+            return
+        if self.worker:
+            self.worker.deleteLater()
+        self.paused = False
+        self.stopping = False
+        self.pixmap = None
+        self.video.clear()
+        self.video.setText('Opening source and loading inference…')
+        self.metrics.setText('Waiting for measured inference metrics…')
+        self.indications.setText('No observations yet. Audio and keywords unavailable.')
+        self.worker = ResearchWorker(config, self.mode.currentText(),
+            'bytetrack.yaml' if self.tracker.currentIndex() == 0 else 'botsort.yaml',
+            self.fusion_module, fusion_name, parent=self)
+        self.worker.status.connect(self.status.setText)
+        self.worker.error.connect(self.status.setText)
+        self.worker.finished.connect(self.ended)
+        self.controls(True)
+        self.worker.start()
+
+    def toggle_pause(self):
+        if self.worker and self.worker.isRunning():
+            self.paused = not self.paused
+            self.worker.pause(self.paused)
+            self.pause.setText('Resume' if self.paused else 'Pause')
+            self.start.setEnabled(self.paused)
+            self.status.setText('Paused · RTSP resumes at the latest live frame' if self.paused else 'Running')
+
+    def stop_run(self):
+        if self.worker and self.worker.isRunning():
+            self.worker.stop()
+            self.stopping = True
+            self.status.setText('Stopping · waiting for capture and current inference to release…')
+            for button in (self.start, self.pause, self.stop, self.replay):
+                button.setEnabled(False)
+
+    def replay_run(self):
+        if self.worker and self.worker.isRunning():
+            if self.worker.config.video:
+                self.replaying = True
+                self.stop_run()
+        else:
+            try:
+                if source_kind(self.source.text()) != 'local':
+                    raise ValueError('Replay requires a local MP4. Live sources cannot rewind.')
+                self.start_run()
+            except ValueError as exc:
+                self.status.setText(str(exc))
+
+    def ended(self):
+        self.present()
+        self.paused = False
+        self.pause.setText('Pause')
+        self.controls(False)
+        if self.stopping:
+            self.status.setText('Stopped · source and inference resources released')
+            self.stopping = False
+        if self.closing:
+            self.close()
+        elif self.replaying:
+            self.replaying = False
+            self.start_run()
+
+    def present(self):
+        packet = self.worker.take_frame() if self.worker else None
+        if packet is None:
+            return
+        image, metrics = packet
+        self.pixmap = QPixmap.fromImage(image)
+        self.fit_preview()
+        fps = f"{metrics['fps']:.1f}" if metrics['fps'] is not None else '—'
+        self.metrics.setText(f"FPS {fps}  ·  Inference {metrics['latency']:.1f} ms\n"
+            f"Objects {metrics['objects']}  ·  Tracked {metrics['tracked']}\n"
+            f"{metrics['device']}  ·  Source pixels {metrics['resolution']}")
+        lines = ['Experimental indications · human review', 'Audio / keywords: unavailable']
+        for track, row in metrics['behavior'].items():
+            lines.append(f"Track {track}: behavior {row['score']:.2f} · {row['state']}")
+        for track, row in metrics['fusion'].items():
+            score = row['temporal_score']
+            score_text = 'unknown' if score is None else f'{score:.2f}'
+            lines.append(f"Track {track}: fusion {score_text} · {row['decision']} · coverage {row['evidence_coverage']:.2f}")
+        if not metrics['behavior']:
+            lines.append('No behavioral observations available.')
+        self.indications.setText('\n'.join(lines))
+
+    def fit_preview(self):
+        if self.pixmap is not None:
+            self.video.setPixmap(self.pixmap.scaled(self.video.size(), Qt.AspectRatioMode.KeepAspectRatio,
+                                                   Qt.TransformationMode.SmoothTransformation))
+
+    def resizeEvent(self, event):
+        super().resizeEvent(event)
+        self.fit_preview()
+
+    def closeEvent(self, event):
+        if self.worker and self.worker.isRunning():
+            self.closing = True
+            self.replaying = False
+            self.stop_run()
+            event.ignore()
+        else:
+            self.timer.stop()
+            event.accept()

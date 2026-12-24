@@ -63,3 +63,10 @@ Anda boleh menggunakan, mempelajari, memodifikasi dan mendistribusikan proyek in
 Perangkat lunak disediakan tanpa jaminan apa pun, termasuk jaminan kelayakan jual atau kesesuaian untuk tujuan tertentu, sejauh diizinkan hukum. Lihat ketentuan jaminan dan tanggung jawab pada LICENSE.
 
 Dependensi, bobot model dan materi pihak ketiga tetap tunduk pada lisensi pemiliknya masing-masing. Bobot YOLO diunduh terpisah dan tidak disertakan dalam repositori. Lisensi proyek ini tidak memberikan hak atas rekaman, dataset, identitas atau akses kamera pihak lain. Pengguna wajib memperoleh izin yang diperlukan untuk kamera dan data yang digunakan. Untuk penggunaan Ultralytics dalam produk tertutup, periksa opsi Enterprise langsung kepada pemiliknya.
+
+## Optional Research Studio
+
+The `feature/research-studio` branch adds a PySide6 desktop interface around the
+existing vision pipeline. See [execution instructions](RESEARCH_STUDIO.md).
+Launch with `python -m kresna.studio --model C:\path\to\yolo11n-pose.pt` after
+installing `requirements-studio.txt` in the KRESNA environment.
