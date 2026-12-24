@@ -67,8 +67,9 @@ def run(args):
     if 'fusion' in config_values:
         # Invoking the laboratory is explicit opt-in; this does not enable live fusion.
         section = config_values['fusion']
-        config_values = section.get('parameters', {k: v for k, v in section.items()
-                                                  if k not in ('enabled', 'experimental', 'algorithm')})
+        config_values = config_values.get('parameters', section.get('parameters',
+                                        {k: v for k, v in section.items()
+                                         if k not in ('enabled', 'experimental', 'algorithm')}))
     for key in ('weights', 'thresholds'):
         if key in config_values:
             config_values[key] = tuple(config_values[key])
