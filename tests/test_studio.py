@@ -71,7 +71,7 @@ def test_build_native_config_and_model_validation(video, tmp_path):
     assert config.classes == (0, 1, 2, 3, 5, 7)
     with pytest.raises(ValueError):
         build_config(str(video), str(model), 'track', .4, 641, 'auto')
-    with pytest.raises(ValueError, match='checkpoint'):
+    with pytest.raises(ValueError, match='Model'):
         build_config(str(video), str(model.with_suffix('.bin')), 'track', .4, 640, 'auto')
     assert source_kind('rtsp://127.0.0.1/stream') == 'rtsp'
 
@@ -305,12 +305,87 @@ def test_hybrid_gui_defaults_are_separate_models_and_road_classes(app):
     window = StudioWindow()
     try:
         assert window.mode.currentData() == 'hybrid'
-        assert window.model.text() == 'yolo11s.pt'
-        assert window.pose_model.text() == 'yolo11n-pose.pt'
+        assert Path(window.model.text()).name == 'yolo11s.pt'
+        assert Path(window.pose_model.text()).name == 'yolo11n-pose.pt'
         assert window.resolution.value() == 960 and window.confidence.value() == .25
         assert window.pose_interval.value() == 3
         assert window.device.currentText() == 'cuda'
         assert {window.mode.itemText(i) for i in range(window.mode.count())} >= {
             'Detection', 'Tracking', 'Pose', 'Hybrid'}
+    finally:
+        window.close()
+
+
+def test_model_discovery_reuses_common_worktree_weights(tmp_path, monkeypatch):
+    import kresna.studio.sources as sources
+    main = tmp_path / 'original'
+    metadata = main / '.git/worktrees/studio'
+    metadata.mkdir(parents=True)
+    (metadata / 'commondir').write_text('../..', encoding='utf8')
+    studio = tmp_path / 'studio'
+    studio.mkdir()
+    (studio / '.git').write_text(f'gitdir: {metadata}', encoding='utf8')
+    for name in ('yolo11s.pt', 'yolo11n-pose.pt'):
+        (main / name).touch()
+    monkeypatch.setattr(sources, '__file__', str(studio / 'kresna/studio/sources.py'))
+    monkeypatch.chdir(studio)
+    assert sources.resolve_model('yolo11s.pt') == main / 'yolo11s.pt'
+    assert sources.resolve_model('yolo11n-pose.pt') == main / 'yolo11n-pose.pt'
+    assert sources.resolve_model('custom/missing.pt') == Path('custom/missing.pt')
+
+
+def test_advanced_hidden_until_requested_preserves_defaults(app):
+    window = StudioWindow()
+    window.show()
+    app.processEvents()
+    try:
+        assert not window.advanced.isVisible()
+        assert not window.model.isVisible()
+        assert window.mode.isVisible() and window.confidence.isVisible()
+        before = (window.model.text(), window.pose_model.text(), window.pose_interval.value())
+        window.advanced_button.setChecked(True)
+        assert window.model.isVisible() and window.pose_model.isVisible()
+        window.advanced_button.setChecked(False)
+        assert not window.advanced.isVisible()
+        assert before == (window.model.text(), window.pose_model.text(), window.pose_interval.value())
+    finally:
+        window.close()
+
+
+def test_start_without_model_arguments_uses_discovered_weights(app, video, tmp_path, monkeypatch):
+    import kresna.studio.app as app_module
+    import kresna.studio.sources as sources
+    for name in ('yolo11s.pt', 'yolo11n-pose.pt'):
+        (tmp_path / name).touch()
+    monkeypatch.setattr(sources, 'model_roots', lambda: (tmp_path,))
+    monkeypatch.setattr(app_module, 'ResearchWorker', lambda *args, **kwargs:
+        ResearchWorker(*args, **kwargs, engine_factory=FakeEngine))
+    window = StudioWindow()
+    window.source.setText(str(video))
+    try:
+        window.start_run()
+        assert window.worker is not None
+        until(app, lambda: window.worker.processed > 0)
+        assert window.worker.config.model == str(tmp_path / 'yolo11s.pt')
+        assert window.worker.config.pose_model == str(tmp_path / 'yolo11n-pose.pt')
+    finally:
+        if window.worker:
+            window.worker.stop()
+            assert window.worker.wait(4000)
+        window.close()
+
+
+def test_missing_model_explains_which_file_and_opens_advanced(app, video, tmp_path, monkeypatch):
+    import kresna.studio.sources as sources
+    monkeypatch.setattr(sources, 'model_roots', lambda: (tmp_path,))
+    monkeypatch.chdir(tmp_path)
+    window = StudioWindow()
+    window.source.setText(str(video))
+    try:
+        window.start_run()
+        assert window.worker is None
+        assert 'yolo11s.pt' in window.status.text()
+        assert 'checkpoint' not in window.status.text()
+        assert window.advanced_button.isChecked()
     finally:
         window.close()

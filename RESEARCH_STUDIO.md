@@ -4,16 +4,20 @@ Run from the feature checkout using the existing KRESNA Python environment:
 
 ```powershell
 python -m pip install -r requirements-studio.txt
-python -m kresna.studio --model C:\models\yolo11s.pt --pose-model C:\models\yolo11n-pose.pt
+python -m kresna.studio
 ```
 
 Install the normal KRESNA inference requirements first. `PySide6-Essentials`
 supplies PySide6 Core/Gui/Widgets without the larger WebEngine dependency.
-Choose trusted checkpoints: Detection/Tracking uses the detection model,
-Pose/Behavior uses the pose model, and Hybrid uses both. The UI does not download models.
+Hybrid is selected automatically. Studio finds `yolo11s.pt` and `yolo11n-pose.pt`
+in the project folder (including the main checkout when launched in a Git
+worktree), reusing the files without copying them. Choose a video, then Start.
+Model paths, tracker, classes, pose frequency, device, precision and fusion are
+under **Advanced settings**, collapsed by default. Optional `--model` and
+`--pose-model` arguments still override the defaults. The UI does not download models.
 
 1. Enter an authorized RTSP URL or choose a local MP4.
-2. Choose mode, models, object classes, tracker, confidence, inference size and device.
+2. Keep the Hybrid defaults, or adjust Mode, Confidence and Inference size.
 3. Start; Pause/Resume; Stop; Replay a local file from its beginning.
 
 Local playback is sequential and pauses at its current position. RTSP capture
@@ -70,7 +74,9 @@ Verification on Python 3.14.6, PySide6 6.12.1, Windows:
   vehicle-only evidence exclusion, RTSP cleanup and prior application regressions.
 - Final focused Hybrid/Studio check after the layout and strict tie guard:
   **48 passed in 3.83 s**.
-- Actual Hybrid/ARETA Studio smoke: four frames of a silent clip generated from
+- Simplified-startup/model-discovery check: **52 passed in 3.96 s**, including
+  shared worktree model reuse, no-model-argument startup and Advanced controls.
+- Actual Hybrid/ARETA Studio smoke (also verified without model arguments): four frames of a silent clip generated from
   the installed Ultralytics bus fixture, **CUDA:0 + FP16**, native **810 × 1080**.
   Five object tracks (bus and people); four human pose IDs inherited existing
   person tracks, with pose updates on frames 1/4 only. The bus had no behavioral

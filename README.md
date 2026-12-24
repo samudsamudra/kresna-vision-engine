@@ -68,5 +68,5 @@ Dependensi, bobot model dan materi pihak ketiga tetap tunduk pada lisensi pemili
 
 The `feature/research-studio` branch adds a PySide6 desktop interface around the
 existing vision pipeline. See [execution instructions](RESEARCH_STUDIO.md).
-Launch with `python -m kresna.studio --model C:\models\yolo11s.pt --pose-model C:\models\yolo11n-pose.pt` after
+Launch with `python -m kresna.studio` after
 installing `requirements-studio.txt` in the KRESNA environment.

@@ -7,7 +7,7 @@ from PySide6.QtWidgets import (QApplication, QCheckBox, QComboBox, QDoubleSpinBo
     QFormLayout, QHBoxLayout, QLabel, QLineEdit, QMainWindow, QPushButton,
     QScrollArea, QSizePolicy, QSpinBox, QSplitter, QVBoxLayout, QWidget)
 
-from .sources import build_config, source_kind
+from .sources import build_config, resolve_model, source_kind
 from .worker import ResearchWorker
 
 
@@ -50,7 +50,7 @@ class StudioWindow(QMainWindow):
         source_row.addWidget(self.browse)
         source_row.addWidget(self.youtube)
         layout.addLayout(source_row)
-        self.video = QLabel('Choose a source and trusted model, then press Start.')
+        self.video = QLabel('Choose a video, then press Start.')
         self.video.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.video.setMinimumSize(480, 270)
         self.video.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Ignored)
@@ -67,11 +67,11 @@ class StudioWindow(QMainWindow):
                              ('Hybrid', 'hybrid'), ('Behavior', 'behavior')]:
             self.mode.addItem(label, value)
         self.mode.setCurrentIndex(self.mode.findData('hybrid'))
-        self.model = QLineEdit(str(model or 'yolo11s.pt'))
-        self.model_button = QPushButton('Choose trusted .pt')
+        self.model = QLineEdit(str(resolve_model(model or 'yolo11s.pt')))
+        self.model_button = QPushButton('Browse detection model')
         self.model_button.clicked.connect(self.choose_model)
-        self.pose_model = QLineEdit(str(pose_model or 'yolo11n-pose.pt'))
-        self.pose_button = QPushButton('Choose pose .pt')
+        self.pose_model = QLineEdit(str(resolve_model(pose_model or 'yolo11n-pose.pt')))
+        self.pose_button = QPushButton('Browse pose model')
         self.pose_button.clicked.connect(self.choose_pose_model)
         self.classes = QLineEdit('0,1,2,3,5,7')
         self.classes.setToolTip('Comma-separated COCO names or IDs: 0,1,2,3,5,7. Person must be enabled for Hybrid human pose analysis.')
@@ -101,18 +101,35 @@ class StudioWindow(QMainWindow):
                                 ('M3', 'Maximum'), ('M4', 'Noisy-OR'), ('M5', 'Adaptive'), ('M7', 'ARETA')]:
                 self.fusion.addItem(f'{name} · {label}', name)
         self.fusion.setToolTip('Optional experimental package. Hybrid/Behavior supplies fresh human behavioral V only; vehicles never create emergency evidence.')
-        for label, widget in [('Mode', self.mode), ('Detection model', self.model), ('', self.model_button),
+        for label, widget in [('Mode', self.mode), ('Confidence', self.confidence),
+                              ('Inference size', self.resolution)]:
+            form.addRow(label, widget)
+        preset = QLabel('Models are selected automatically.\nChoose a video, then Start.')
+        preset.setWordWrap(True)
+        form.addRow(preset)
+        self.advanced_button = QPushButton('Advanced settings')
+        self.advanced_button.setCheckable(True)
+        self.advanced = QWidget()
+        advanced_form = QFormLayout(self.advanced)
+        advanced_form.setContentsMargins(0, 8, 0, 0)
+        advanced_form.setVerticalSpacing(10)
+        self.advanced_button.toggled.connect(self.advanced.setVisible)
+        self.advanced_button.toggled.connect(lambda opened: self.advanced_button.setText(
+            'Hide advanced settings' if opened else 'Advanced settings'))
+        form.addRow(self.advanced_button)
+        form.addRow(self.advanced)
+        self.advanced.hide()
+        for label, widget in [('Detection model', self.model), ('', self.model_button),
                               ('Pose model', self.pose_model), ('', self.pose_button), ('Object classes', self.classes),
-                              ('Tracker', self.tracker), ('Confidence', self.confidence),
-                              ('Inference size', self.resolution), ('Pose every N', self.pose_interval),
+                              ('Tracker', self.tracker), ('Pose every N', self.pose_interval),
                               ('Device', self.device), ('Precision', self.fp16),
                               ('Fusion', self.fusion)]:
-            form.addRow(label, widget)
+            advanced_form.addRow(label, widget)
         self.fusion_note = QLabel('Fusion package available · opt-in' if fusion_module else
-                                 'Fusion unavailable on stable main. Supply a trusted experimental package at launch.')
+                                 'Optional fusion module is not loaded.')
         self.fusion_note.setWordWrap(True)
         self.fusion_note.setObjectName('note')
-        form.addRow(self.fusion_note)
+        advanced_form.addRow(self.fusion_note)
         self.metrics = QLabel('FPS —   ·   Latency —\nObjects —   ·   Tracked —\nDevice —   ·   Source pixels —')
         self.metrics.setWordWrap(True)
         self.metrics.setObjectName('metrics')
@@ -260,6 +277,8 @@ class StudioWindow(QMainWindow):
                 raise ValueError('Fusion requires Hybrid or Behavior mode with fresh human behavioral evidence.')
         except ValueError as exc:
             self.status.setText(str(exc))
+            if str(exc).startswith('Model '):
+                self.advanced_button.setChecked(True)
             return
         if self.worker:
             self.worker.deleteLater()
