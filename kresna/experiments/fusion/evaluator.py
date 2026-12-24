@@ -50,6 +50,7 @@ def evaluate(name, scenarios, config=None, trace=False, model=None):
     Repeated matched alerts count as duplicates, not additional true positives.
     """
     tp = fn = fp = tn = false_alarms = duplicate = emitted = transitions = 0
+    matched_escalations = matched_reminders = 0
     latencies, costs, recovery, rows, cases, per_scenario = [], [], [], [], [], []
     total_duration = 0.
     wall_start, cpu_start = time.perf_counter(), time.process_time()
@@ -58,6 +59,7 @@ def evaluate(name, scenarios, config=None, trace=False, model=None):
         validate_annotations(scenario)
         engine = make_algorithm(name, config, model=model) if model else make_algorithm(name, config)
         alerts, previous, incident_scores = {}, {}, {}
+        notification_levels, notification_kinds = {}, {}
         states = {}
         before = (tp, fn, false_alarms)
         for bundle in scenario.bundles:
@@ -75,6 +77,12 @@ def evaluate(name, scenarios, config=None, trace=False, model=None):
             score = data.get('temporal_score')
             incident_scores.setdefault(incident, []).append((bundle.timestamp, score))
             if data.get('alert_emitted', False):
+                severity = 3 if state == 'URGENT_REVIEW' else 2
+                previous_alert_level = notification_levels.get(incident)
+                kind = ('initial' if previous_alert_level is None else
+                        'escalation' if severity > previous_alert_level else 'reminder')
+                notification_levels[incident] = max(previous_alert_level or 0, severity)
+                notification_kinds[incident, bundle.timestamp] = kind
                 alerts.setdefault(incident, []).append(bundle.timestamp)
                 emitted += 1
             if trace:
@@ -90,6 +98,10 @@ def evaluate(name, scenarios, config=None, trace=False, model=None):
                     tp += 1
                     latencies.append(matches[0] - event.start)
                     duplicate += max(0, len(matches) - 1)
+                    matched_escalations += sum(notification_kinds[incident, t] == 'escalation'
+                                               for t in matches[1:])
+                    matched_reminders += sum(notification_kinds[incident, t] == 'reminder'
+                                             for t in matches[1:])
                 else:
                     fn += 1
                 after = [t for t, state in states[incident]
@@ -131,6 +143,8 @@ def evaluate(name, scenarios, config=None, trace=False, model=None):
         'ttfa_seconds': latencies, 'median_alert_latency_s': percentile(latencies, .5),
         'p95_alert_latency_s': percentile(latencies, .95), 'missed_event_rate': ratio(fn, tp + fn),
         'duplicate_alert_rate': ratio(duplicate, emitted), 'duplicate_alerts': duplicate,
+        'matched_escalation_notifications': matched_escalations,
+        'matched_reminder_notifications': matched_reminders,
         'state_transitions_per_minute': ratio(transitions * 60, total_duration),
         'median_recovery_s': percentile([r for r in recovery if r is not None], .5),
         'unrecovered_events': sum(r is None for r in recovery),
