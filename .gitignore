@@ -15,3 +15,4 @@ recordings/
 *.zip
 bench-*.json
 BENCHMARK_REPORT.md
+.research-deps/
