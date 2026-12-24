@@ -1,0 +1,11 @@
+{
+  "tau": [0.3, 1.0, 2.0],
+  "min_coverage": [0.15, 0.25],
+  "weights": [[0.35, 0.20, 0.20, 0.25]],
+  "thresholds": [[0.40, 0.60, 0.80]],
+  "min_reliability": [0.05],
+  "persistence": [0.5],
+  "hysteresis": [0.05],
+  "override_threshold": [0.95],
+  "association_window": [1.0]
+}
