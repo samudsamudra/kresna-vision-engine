@@ -1,0 +1,14 @@
+# Limitations and failure cases
+
+* Synthetic scores are designed by the implementers. They validate formulas and state behavior, not whether CCTV detects distress or a microphone recognizes cries. Their ground truth may encode assumptions that favor one method. No measured field accuracy, superiority or novelty is claimed.
+* Visual and temporal behavior share camera, detector, pose and tracking errors. Acoustic and keyword evidence would share microphone and speech/noise errors. Hierarchical averaging is a heuristic; it does not estimate dependence or remove all common failures.
+* Reliability adapters accept upstream quality measurements. Their mapping to correctness is unvalidated. Lighting and noise are synthetic quality changes in this laboratory, not measured image or waveform properties. Missing evidence is not negative evidence.
+* Normalization can produce high scores from little support. Coverage and uncertainty must remain visible. UNKNOWN must be included in operational reporting and not translated into an assurance of safety.
+* EMA initialization uses the first observation directly. Persistence and source validation, rather than EMA alone, guard initial spikes. Smoothing/hysteresis can delay alert and recovery; large sampling gaps and stale resets can remove temporal context.
+* Real source override requires a registered source-specific validator. Merely setting a flag or repeating a model's confidence does not satisfy validation. Synthetic provenance bypass is only a laboratory convention, not a security boundary against malicious metadata. A bad registered validator can trigger repeated urgent review despite cooldown safeguards.
+* Incident IDs and source locations are inputs, not learned localization. Unknown acoustic direction remains uncertain. Wrong labels can cause inappropriate combinations or exclusions. A nearby sound must not be attributed to a visible person without evidence.
+* Recording-disjoint logistic training cannot detect copied or renamed sessions. Dataset size, annotator consistency, demographics, placement, night/day, languages and deployment shift still need evaluation. Calibration reporting is not a calibration guarantee.
+* Event metrics depend on matching windows, negative exposure and notification semantics. TTFA from sample timestamps excludes acquisition, inference, transport and operator delay. CPU timings of this small engine do not characterize the complete video system.
+* Optional plotting/training dependencies are separate from the stdlib engine. No GPU is required for mathematical fusion. Production service lifetime must manage incident state retention and source clock resets explicitly.
+
+No facial recognition, criminal identification, automatic emergency contact, private video retention or credential export is introduced. Human verification remains mandatory for review requests. Do not merge to main or activate in operational use solely on synthetic results.

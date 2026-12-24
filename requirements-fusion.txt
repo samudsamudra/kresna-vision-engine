@@ -1,0 +1,3 @@
+# Optional training and plotting; the fusion engine requires only Python stdlib.
+scikit-learn>=1.5,<2
+matplotlib>=3.9,<4
