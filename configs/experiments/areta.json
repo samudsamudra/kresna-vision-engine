@@ -1,0 +1,20 @@
+{
+  "fusion": {"enabled": false, "algorithm": "M7", "experimental": true},
+  "parameters": {
+    "weights": [0.35, 0.20, 0.20, 0.25],
+    "thresholds": [0.40, 0.60, 0.80],
+    "tau": 1.0,
+    "persistence": 0.5,
+    "hysteresis": 0.05,
+    "cooldown": 10.0,
+    "min_coverage": 0.25,
+    "min_reliability": 0.05,
+    "override_threshold": 0.95,
+    "override_reliability": 0.80,
+    "association_window": 1.0,
+    "max_age": 2.0,
+    "reset_after": 5.0,
+    "hierarchical": false,
+    "association": true
+  }
+}
