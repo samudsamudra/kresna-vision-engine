@@ -87,4 +87,3 @@ See [ARETA specification](docs/research/ARETA_SPECIFICATION.md),
 [merge readiness](docs/research/MERGE_READINESS.md). Synthetic experiments establish
 software behavior only; real-world effectiveness and hardware integration remain
 unverified. The experiment is not merged into `main`.
-
