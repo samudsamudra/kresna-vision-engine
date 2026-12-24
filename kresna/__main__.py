@@ -247,6 +247,8 @@ def main() -> int:
     parser.add_argument('--debug', action='store_true', help='Show sanitized stack locations')
     parser.add_argument('--json-logs', action='store_true', help='Write application log events as JSON lines')
     sub = parser.add_subparsers(dest='command', required=True)
+    from .experiments.fusion.cli import add_parser
+    add_parser(sub)
     doctor_parser = sub.add_parser('doctor', help='Check Python, packages, GPU and source configuration')
     run_parser = sub.add_parser('run', help='Process an authorized RTSP camera or local video file')
     for command in (doctor_parser, run_parser):
@@ -284,6 +286,12 @@ def main() -> int:
     sight.add_argument('--scan-interval', type=int)
     sight.add_argument('--merge-iou', type=float)
     args = parser.parse_args()
+    if args.command == 'fusion':
+        from .experiments.fusion.cli import run as fusion_run
+        try:
+            return fusion_run(args)
+        except (ValueError, TypeError, OSError) as exc:
+            parser.error(str(exc))
     if args.command == 'run':
         if args.mode != 'behavior' and (args.frames or args.event_log or args.events_stdout or args.zones):
             parser.error('Event, zone and frame export options require --mode behavior')

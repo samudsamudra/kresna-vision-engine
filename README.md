@@ -63,3 +63,28 @@ Anda boleh menggunakan, mempelajari, memodifikasi dan mendistribusikan proyek in
 Perangkat lunak disediakan tanpa jaminan apa pun, termasuk jaminan kelayakan jual atau kesesuaian untuk tujuan tertentu, sejauh diizinkan hukum. Lihat ketentuan jaminan dan tanggung jawab pada LICENSE.
 
 Dependensi, bobot model dan materi pihak ketiga tetap tunduk pada lisensi pemiliknya masing-masing. Bobot YOLO diunduh terpisah dan tidak disertakan dalam repositori. Lisensi proyek ini tidak memberikan hak atas rekaman, dataset, identitas atau akses kamera pihak lain. Pengguna wajib memperoleh izin yang diperlukan untuk kamera dan data yang digunakan. Untuk penggunaan Ultralytics dalam produk tertutup, periksa opsi Enterprise langsung kepada pemiliknya.
+# Experimental fusion laboratory (ARETA)
+
+The isolated `experiment/areta` branch includes an opt-in, CPU-only decision
+fusion laboratory. It does not activate microphones or alter live camera modes.
+Scores are experimental indications for human review, not proof of an emergency.
+
+```powershell
+.\.venv-ai\Scripts\python.exe -m kresna fusion simulate --output artifacts/my-input.json
+.\.venv-ai\Scripts\python.exe -m kresna fusion compare --config configs/experiments/areta.json --output artifacts/my-comparison
+.\.venv-ai\Scripts\python.exe -m kresna fusion benchmark --output artifacts/my-benchmark
+.\.venv-ai\Scripts\python.exe -m kresna fusion evaluate --input artifacts/my-input.json --output artifacts/my-evaluation
+.\.venv-ai\Scripts\python.exe -m kresna fusion ablation --output artifacts/my-ablation
+```
+
+Use new output paths: existing results are preserved. The example configuration
+declares fusion disabled in the product; invoking the laboratory explicitly runs
+the experiment. Mathematical fusion requires only the Python standard library.
+Optional training and plots use `requirements-fusion.txt`.
+
+See [ARETA specification](docs/research/ARETA_SPECIFICATION.md),
+[experiment protocol](docs/research/EXPERIMENT_PROTOCOL.md), and
+[merge readiness](docs/research/MERGE_READINESS.md). Synthetic experiments establish
+software behavior only; real-world effectiveness and hardware integration remain
+unverified. The experiment is not merged into `main`.
+
