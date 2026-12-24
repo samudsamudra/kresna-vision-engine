@@ -155,6 +155,52 @@ def test_override_rejects_low_quality_and_stale():
     assert not make_algorithm('M7', config).update(stale).override_triggered
 
 
+def test_real_source_cannot_self_attest_override():
+    packet = bundle(scores=(1.,)*4, validated=True,
+                    source='behavior-adapter', model_version='pose-behavior-1')
+    result = make_algorithm('M7', FusionConfig(persistence=10.)).update(packet)
+    assert not result.override_triggered
+    assert not result.alert_emitted
+
+
+def test_registered_source_specific_validator_allows_override():
+    packet = bundle(scores=(1.,)*4, source='behavior-adapter', model_version='pose-behavior-1')
+    calls = []
+    def validate(evidence):
+        calls.append(evidence)
+        return evidence.source == 'behavior-adapter' and evidence.model_version == 'pose-behavior-1'
+    result = make_algorithm('M7', FusionConfig(persistence=10.),
+                            validators={('sensor-V', 'V'): validate}).update(packet)
+    assert result.override_triggered
+    assert result.alert_emitted
+    assert len(calls) == 1
+    assert calls[0].modality == 'V'
+
+
+@pytest.mark.parametrize('answer', [False, None, 1, 'yes'])
+def test_registered_validator_requires_exact_true(answer):
+    packet = bundle(scores=(1.,)*4, validated=True,
+                    source='behavior-adapter', model_version='pose-behavior-1')
+    validators = {(f'sensor-{m}', m): lambda evidence: answer for m in 'VTAK'}
+    assert not make_algorithm('M7', validators=validators).update(packet).override_triggered
+
+
+def test_registered_validator_exceptions_fail_closed():
+    packet = bundle(scores=(1.,)*4, validated=True,
+                    source='behavior-adapter', model_version='pose-behavior-1')
+    def broken(evidence):
+        raise RuntimeError('Unavailable validator')
+    validators = {(f'sensor-{m}', m): broken for m in 'VTAK'}
+    assert not make_algorithm('M7', validators=validators).update(packet).override_triggered
+
+
+def test_registered_validator_does_not_apply_to_other_source():
+    packet = bundle(scores=(1.,)*4, validated=True,
+                    source='behavior-adapter', model_version='pose-behavior-1')
+    validators = {('unrelated-sensor', m): lambda evidence: True for m in 'VTAK'}
+    assert not make_algorithm('M7', validators=validators).update(packet).override_triggered
+
+
 def test_override_dedup_and_new_incident():
     algorithm = make_algorithm('M7', FusionConfig(cooldown=10.))
     first = algorithm.update(bundle(scores=(1.,)*4, validated=True))
