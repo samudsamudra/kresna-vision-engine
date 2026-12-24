@@ -1,0 +1,2108 @@
+[
+  {
+    "algorithm": "M7",
+    "synthetic_only": true,
+    "event_confusion": {
+      "tp": 12,
+      "fn": 4,
+      "negative_window_fp": 1,
+      "negative_window_tn": 9
+    },
+    "precision": 0.9230769230769231,
+    "recall": 0.75,
+    "f1": 0.8275862068965517,
+    "false_positive_rate": 0.1,
+    "false_negative_rate": 0.25,
+    "false_alarms": 1,
+    "false_alarms_per_hour": 11.538461538461538,
+    "ttfa_seconds": [
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.8000000000000003,
+      1.0,
+      1.0,
+      0.0,
+      1.0,
+      2.5
+    ],
+    "median_alert_latency_s": 1.0,
+    "p95_alert_latency_s": 1.674999999999999,
+    "missed_event_rate": 0.25,
+    "duplicate_alert_rate": 0.0,
+    "duplicate_alerts": 0,
+    "matched_escalation_notifications": 0,
+    "matched_reminder_notifications": 0,
+    "state_transitions_per_minute": 16.153846153846153,
+    "median_recovery_s": 1.0,
+    "unrecovered_events": 0,
+    "execution_mean_ms": 0.7557336500395883,
+    "execution_p95_ms": 1.28949,
+    "cpu_one_core_percent": 88.46224163972425,
+    "python_peak_traced_bytes": 69811,
+    "wall_seconds": 1.1480886999634095,
+    "recording_exposure_seconds": 312.0,
+    "precision_recall_curve": [
+      {
+        "threshold": 0.0,
+        "precision": 0.6666666666666666,
+        "recall": 1.0
+      },
+      {
+        "threshold": 0.05,
+        "precision": 0.6666666666666666,
+        "recall": 1.0
+      },
+      {
+        "threshold": 0.1,
+        "precision": 0.6666666666666666,
+        "recall": 1.0
+      },
+      {
+        "threshold": 0.15,
+        "precision": 0.7272727272727273,
+        "recall": 1.0
+      },
+      {
+        "threshold": 0.2,
+        "precision": 0.7272727272727273,
+        "recall": 1.0
+      },
+      {
+        "threshold": 0.25,
+        "precision": 0.7619047619047619,
+        "recall": 1.0
+      },
+      {
+        "threshold": 0.3,
+        "precision": 0.7619047619047619,
+        "recall": 1.0
+      },
+      {
+        "threshold": 0.35,
+        "precision": 0.7619047619047619,
+        "recall": 1.0
+      },
+      {
+        "threshold": 0.4,
+        "precision": 0.8421052631578947,
+        "recall": 1.0
+      },
+      {
+        "threshold": 0.45,
+        "precision": 0.8888888888888888,
+        "recall": 1.0
+      },
+      {
+        "threshold": 0.5,
+        "precision": 0.9333333333333333,
+        "recall": 0.875
+      },
+      {
+        "threshold": 0.55,
+        "precision": 0.9230769230769231,
+        "recall": 0.75
+      },
+      {
+        "threshold": 0.6,
+        "precision": 0.9166666666666666,
+        "recall": 0.6875
+      },
+      {
+        "threshold": 0.65,
+        "precision": 0.9166666666666666,
+        "recall": 0.6875
+      },
+      {
+        "threshold": 0.7,
+        "precision": 0.9166666666666666,
+        "recall": 0.6875
+      },
+      {
+        "threshold": 0.75,
+        "precision": 1.0,
+        "recall": 0.6875
+      },
+      {
+        "threshold": 0.8,
+        "precision": 1.0,
+        "recall": 0.6875
+      },
+      {
+        "threshold": 0.85,
+        "precision": 1.0,
+        "recall": 0.6875
+      },
+      {
+        "threshold": 0.9,
+        "precision": 1.0,
+        "recall": 0.25
+      },
+      {
+        "threshold": 0.95,
+        "precision": 1.0,
+        "recall": 0.125
+      },
+      {
+        "threshold": 1.0,
+        "precision": null,
+        "recall": 0.0
+      }
+    ],
+    "scenario_results": [
+      {
+        "scenario_id": "S01",
+        "name": "Normal urban activity",
+        "true_positives": 0,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S02",
+        "name": "Temporary visual false positive",
+        "true_positives": 0,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S03",
+        "name": "Static background misclassified as a person",
+        "true_positives": 0,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S04",
+        "name": "Ordinary hand waving",
+        "true_positives": 0,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S05",
+        "name": "Exercise or harmless physical interaction",
+        "true_positives": 0,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S06",
+        "name": "Sustained visual distress",
+        "true_positives": 0,
+        "missed_events": 1,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S07",
+        "name": "Strong acoustic distress",
+        "true_positives": 1,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S08",
+        "name": "Emergency keyword in a blind spot",
+        "true_positives": 0,
+        "missed_events": 1,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S09",
+        "name": "Visual emergency without acoustic evidence",
+        "true_positives": 1,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S10",
+        "name": "Correlated visual and temporal",
+        "true_positives": 0,
+        "missed_events": 1,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S11",
+        "name": "Correlated acoustic and keyword",
+        "true_positives": 0,
+        "missed_events": 1,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S12",
+        "name": "Camera unavailable",
+        "true_positives": 1,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S13",
+        "name": "Microphone unavailable",
+        "true_positives": 1,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S14",
+        "name": "All sensors unavailable",
+        "true_positives": 0,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S15",
+        "name": "Poor illumination",
+        "true_positives": 1,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S16",
+        "name": "High background noise",
+        "true_positives": 1,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S17",
+        "name": "Detection flickering",
+        "true_positives": 0,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S18",
+        "name": "Variable frame rate",
+        "true_positives": 1,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S19",
+        "name": "Stale or delayed evidence",
+        "true_positives": 0,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S20",
+        "name": "Out-of-order observations",
+        "true_positives": 0,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S21",
+        "name": "Multiple independent incidents",
+        "true_positives": 2,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S22",
+        "name": "Unrelated visual and acoustic observations",
+        "true_positives": 0,
+        "missed_events": 0,
+        "false_alarms": 1
+      },
+      {
+        "scenario_id": "S23",
+        "name": "Sudden strong emergency evidence",
+        "true_positives": 1,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S24",
+        "name": "Recovery after an emergency indication",
+        "true_positives": 1,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S25",
+        "name": "Sensor reconnection",
+        "true_positives": 1,
+        "missed_events": 0,
+        "false_alarms": 0
+      }
+    ],
+    "parameters": {
+      "tau": 0.3,
+      "min_coverage": 0.15,
+      "weights": [
+        0.35,
+        0.2,
+        0.2,
+        0.25
+      ],
+      "thresholds": [
+        0.4,
+        0.6,
+        0.8
+      ],
+      "min_reliability": 0.05,
+      "persistence": 0.5,
+      "hysteresis": 0.05,
+      "override_threshold": 0.95,
+      "association_window": 1.0
+    }
+  },
+  {
+    "algorithm": "M7",
+    "synthetic_only": true,
+    "event_confusion": {
+      "tp": 12,
+      "fn": 4,
+      "negative_window_fp": 1,
+      "negative_window_tn": 9
+    },
+    "precision": 0.9230769230769231,
+    "recall": 0.75,
+    "f1": 0.8275862068965517,
+    "false_positive_rate": 0.1,
+    "false_negative_rate": 0.25,
+    "false_alarms": 1,
+    "false_alarms_per_hour": 11.538461538461538,
+    "ttfa_seconds": [
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.8000000000000003,
+      1.0,
+      1.0,
+      0.0,
+      1.0,
+      2.5
+    ],
+    "median_alert_latency_s": 1.0,
+    "p95_alert_latency_s": 1.674999999999999,
+    "missed_event_rate": 0.25,
+    "duplicate_alert_rate": 0.0,
+    "duplicate_alerts": 0,
+    "matched_escalation_notifications": 0,
+    "matched_reminder_notifications": 0,
+    "state_transitions_per_minute": 16.153846153846153,
+    "median_recovery_s": 1.0,
+    "unrecovered_events": 0,
+    "execution_mean_ms": 0.6151646080760095,
+    "execution_p95_ms": 0.9437099999999998,
+    "cpu_one_core_percent": 95.41802888595294,
+    "python_peak_traced_bytes": 53163,
+    "wall_seconds": 0.9497680999920703,
+    "recording_exposure_seconds": 312.0,
+    "precision_recall_curve": [
+      {
+        "threshold": 0.0,
+        "precision": 0.6666666666666666,
+        "recall": 1.0
+      },
+      {
+        "threshold": 0.05,
+        "precision": 0.6666666666666666,
+        "recall": 1.0
+      },
+      {
+        "threshold": 0.1,
+        "precision": 0.6666666666666666,
+        "recall": 1.0
+      },
+      {
+        "threshold": 0.15,
+        "precision": 0.7272727272727273,
+        "recall": 1.0
+      },
+      {
+        "threshold": 0.2,
+        "precision": 0.7272727272727273,
+        "recall": 1.0
+      },
+      {
+        "threshold": 0.25,
+        "precision": 0.7619047619047619,
+        "recall": 1.0
+      },
+      {
+        "threshold": 0.3,
+        "precision": 0.7619047619047619,
+        "recall": 1.0
+      },
+      {
+        "threshold": 0.35,
+        "precision": 0.7619047619047619,
+        "recall": 1.0
+      },
+      {
+        "threshold": 0.4,
+        "precision": 0.8421052631578947,
+        "recall": 1.0
+      },
+      {
+        "threshold": 0.45,
+        "precision": 0.8888888888888888,
+        "recall": 1.0
+      },
+      {
+        "threshold": 0.5,
+        "precision": 0.9333333333333333,
+        "recall": 0.875
+      },
+      {
+        "threshold": 0.55,
+        "precision": 0.9230769230769231,
+        "recall": 0.75
+      },
+      {
+        "threshold": 0.6,
+        "precision": 0.9166666666666666,
+        "recall": 0.6875
+      },
+      {
+        "threshold": 0.65,
+        "precision": 0.9166666666666666,
+        "recall": 0.6875
+      },
+      {
+        "threshold": 0.7,
+        "precision": 0.9166666666666666,
+        "recall": 0.6875
+      },
+      {
+        "threshold": 0.75,
+        "precision": 1.0,
+        "recall": 0.6875
+      },
+      {
+        "threshold": 0.8,
+        "precision": 1.0,
+        "recall": 0.6875
+      },
+      {
+        "threshold": 0.85,
+        "precision": 1.0,
+        "recall": 0.6875
+      },
+      {
+        "threshold": 0.9,
+        "precision": 1.0,
+        "recall": 0.25
+      },
+      {
+        "threshold": 0.95,
+        "precision": 1.0,
+        "recall": 0.125
+      },
+      {
+        "threshold": 1.0,
+        "precision": null,
+        "recall": 0.0
+      }
+    ],
+    "scenario_results": [
+      {
+        "scenario_id": "S01",
+        "name": "Normal urban activity",
+        "true_positives": 0,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S02",
+        "name": "Temporary visual false positive",
+        "true_positives": 0,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S03",
+        "name": "Static background misclassified as a person",
+        "true_positives": 0,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S04",
+        "name": "Ordinary hand waving",
+        "true_positives": 0,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S05",
+        "name": "Exercise or harmless physical interaction",
+        "true_positives": 0,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S06",
+        "name": "Sustained visual distress",
+        "true_positives": 0,
+        "missed_events": 1,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S07",
+        "name": "Strong acoustic distress",
+        "true_positives": 1,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S08",
+        "name": "Emergency keyword in a blind spot",
+        "true_positives": 0,
+        "missed_events": 1,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S09",
+        "name": "Visual emergency without acoustic evidence",
+        "true_positives": 1,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S10",
+        "name": "Correlated visual and temporal",
+        "true_positives": 0,
+        "missed_events": 1,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S11",
+        "name": "Correlated acoustic and keyword",
+        "true_positives": 0,
+        "missed_events": 1,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S12",
+        "name": "Camera unavailable",
+        "true_positives": 1,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S13",
+        "name": "Microphone unavailable",
+        "true_positives": 1,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S14",
+        "name": "All sensors unavailable",
+        "true_positives": 0,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S15",
+        "name": "Poor illumination",
+        "true_positives": 1,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S16",
+        "name": "High background noise",
+        "true_positives": 1,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S17",
+        "name": "Detection flickering",
+        "true_positives": 0,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S18",
+        "name": "Variable frame rate",
+        "true_positives": 1,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S19",
+        "name": "Stale or delayed evidence",
+        "true_positives": 0,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S20",
+        "name": "Out-of-order observations",
+        "true_positives": 0,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S21",
+        "name": "Multiple independent incidents",
+        "true_positives": 2,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S22",
+        "name": "Unrelated visual and acoustic observations",
+        "true_positives": 0,
+        "missed_events": 0,
+        "false_alarms": 1
+      },
+      {
+        "scenario_id": "S23",
+        "name": "Sudden strong emergency evidence",
+        "true_positives": 1,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S24",
+        "name": "Recovery after an emergency indication",
+        "true_positives": 1,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S25",
+        "name": "Sensor reconnection",
+        "true_positives": 1,
+        "missed_events": 0,
+        "false_alarms": 0
+      }
+    ],
+    "parameters": {
+      "tau": 0.3,
+      "min_coverage": 0.25,
+      "weights": [
+        0.35,
+        0.2,
+        0.2,
+        0.25
+      ],
+      "thresholds": [
+        0.4,
+        0.6,
+        0.8
+      ],
+      "min_reliability": 0.05,
+      "persistence": 0.5,
+      "hysteresis": 0.05,
+      "override_threshold": 0.95,
+      "association_window": 1.0
+    }
+  },
+  {
+    "algorithm": "M7",
+    "synthetic_only": true,
+    "event_confusion": {
+      "tp": 12,
+      "fn": 4,
+      "negative_window_fp": 1,
+      "negative_window_tn": 9
+    },
+    "precision": 0.9230769230769231,
+    "recall": 0.75,
+    "f1": 0.8275862068965517,
+    "false_positive_rate": 0.1,
+    "false_negative_rate": 0.25,
+    "false_alarms": 1,
+    "false_alarms_per_hour": 11.538461538461538,
+    "ttfa_seconds": [
+      0.0,
+      1.25,
+      1.25,
+      1.25,
+      1.25,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      0.0,
+      1.25,
+      2.5
+    ],
+    "median_alert_latency_s": 1.25,
+    "p95_alert_latency_s": 1.9499999999999993,
+    "missed_event_rate": 0.25,
+    "duplicate_alert_rate": 0.4090909090909091,
+    "duplicate_alerts": 9,
+    "matched_escalation_notifications": 9,
+    "matched_reminder_notifications": 0,
+    "state_transitions_per_minute": 18.653846153846153,
+    "median_recovery_s": 1.5,
+    "unrecovered_events": 0,
+    "execution_mean_ms": 0.6342186064924782,
+    "execution_p95_ms": 1.0772399999999995,
+    "cpu_one_core_percent": 86.46606948260835,
+    "python_peak_traced_bytes": 55571,
+    "wall_seconds": 0.9758163000224158,
+    "recording_exposure_seconds": 312.0,
+    "precision_recall_curve": [
+      {
+        "threshold": 0.0,
+        "precision": 0.6666666666666666,
+        "recall": 1.0
+      },
+      {
+        "threshold": 0.05,
+        "precision": 0.6666666666666666,
+        "recall": 1.0
+      },
+      {
+        "threshold": 0.1,
+        "precision": 0.6666666666666666,
+        "recall": 1.0
+      },
+      {
+        "threshold": 0.15,
+        "precision": 0.7272727272727273,
+        "recall": 1.0
+      },
+      {
+        "threshold": 0.2,
+        "precision": 0.7272727272727273,
+        "recall": 1.0
+      },
+      {
+        "threshold": 0.25,
+        "precision": 0.8,
+        "recall": 1.0
+      },
+      {
+        "threshold": 0.3,
+        "precision": 0.8,
+        "recall": 1.0
+      },
+      {
+        "threshold": 0.35,
+        "precision": 0.8,
+        "recall": 1.0
+      },
+      {
+        "threshold": 0.4,
+        "precision": 0.8888888888888888,
+        "recall": 1.0
+      },
+      {
+        "threshold": 0.45,
+        "precision": 0.8888888888888888,
+        "recall": 1.0
+      },
+      {
+        "threshold": 0.5,
+        "precision": 0.9333333333333333,
+        "recall": 0.875
+      },
+      {
+        "threshold": 0.55,
+        "precision": 0.9230769230769231,
+        "recall": 0.75
+      },
+      {
+        "threshold": 0.6,
+        "precision": 0.9166666666666666,
+        "recall": 0.6875
+      },
+      {
+        "threshold": 0.65,
+        "precision": 0.9166666666666666,
+        "recall": 0.6875
+      },
+      {
+        "threshold": 0.7,
+        "precision": 0.9166666666666666,
+        "recall": 0.6875
+      },
+      {
+        "threshold": 0.75,
+        "precision": 1.0,
+        "recall": 0.6875
+      },
+      {
+        "threshold": 0.8,
+        "precision": 1.0,
+        "recall": 0.6875
+      },
+      {
+        "threshold": 0.85,
+        "precision": 1.0,
+        "recall": 0.6875
+      },
+      {
+        "threshold": 0.9,
+        "precision": 1.0,
+        "recall": 0.25
+      },
+      {
+        "threshold": 0.95,
+        "precision": 1.0,
+        "recall": 0.0625
+      },
+      {
+        "threshold": 1.0,
+        "precision": null,
+        "recall": 0.0
+      }
+    ],
+    "scenario_results": [
+      {
+        "scenario_id": "S01",
+        "name": "Normal urban activity",
+        "true_positives": 0,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S02",
+        "name": "Temporary visual false positive",
+        "true_positives": 0,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S03",
+        "name": "Static background misclassified as a person",
+        "true_positives": 0,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S04",
+        "name": "Ordinary hand waving",
+        "true_positives": 0,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S05",
+        "name": "Exercise or harmless physical interaction",
+        "true_positives": 0,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S06",
+        "name": "Sustained visual distress",
+        "true_positives": 0,
+        "missed_events": 1,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S07",
+        "name": "Strong acoustic distress",
+        "true_positives": 1,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S08",
+        "name": "Emergency keyword in a blind spot",
+        "true_positives": 0,
+        "missed_events": 1,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S09",
+        "name": "Visual emergency without acoustic evidence",
+        "true_positives": 1,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S10",
+        "name": "Correlated visual and temporal",
+        "true_positives": 0,
+        "missed_events": 1,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S11",
+        "name": "Correlated acoustic and keyword",
+        "true_positives": 0,
+        "missed_events": 1,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S12",
+        "name": "Camera unavailable",
+        "true_positives": 1,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S13",
+        "name": "Microphone unavailable",
+        "true_positives": 1,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S14",
+        "name": "All sensors unavailable",
+        "true_positives": 0,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S15",
+        "name": "Poor illumination",
+        "true_positives": 1,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S16",
+        "name": "High background noise",
+        "true_positives": 1,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S17",
+        "name": "Detection flickering",
+        "true_positives": 0,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S18",
+        "name": "Variable frame rate",
+        "true_positives": 1,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S19",
+        "name": "Stale or delayed evidence",
+        "true_positives": 0,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S20",
+        "name": "Out-of-order observations",
+        "true_positives": 0,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S21",
+        "name": "Multiple independent incidents",
+        "true_positives": 2,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S22",
+        "name": "Unrelated visual and acoustic observations",
+        "true_positives": 0,
+        "missed_events": 0,
+        "false_alarms": 1
+      },
+      {
+        "scenario_id": "S23",
+        "name": "Sudden strong emergency evidence",
+        "true_positives": 1,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S24",
+        "name": "Recovery after an emergency indication",
+        "true_positives": 1,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S25",
+        "name": "Sensor reconnection",
+        "true_positives": 1,
+        "missed_events": 0,
+        "false_alarms": 0
+      }
+    ],
+    "parameters": {
+      "tau": 1.0,
+      "min_coverage": 0.15,
+      "weights": [
+        0.35,
+        0.2,
+        0.2,
+        0.25
+      ],
+      "thresholds": [
+        0.4,
+        0.6,
+        0.8
+      ],
+      "min_reliability": 0.05,
+      "persistence": 0.5,
+      "hysteresis": 0.05,
+      "override_threshold": 0.95,
+      "association_window": 1.0
+    }
+  },
+  {
+    "algorithm": "M7",
+    "synthetic_only": true,
+    "event_confusion": {
+      "tp": 12,
+      "fn": 4,
+      "negative_window_fp": 1,
+      "negative_window_tn": 9
+    },
+    "precision": 0.9230769230769231,
+    "recall": 0.75,
+    "f1": 0.8275862068965517,
+    "false_positive_rate": 0.1,
+    "false_negative_rate": 0.25,
+    "false_alarms": 1,
+    "false_alarms_per_hour": 11.538461538461538,
+    "ttfa_seconds": [
+      0.0,
+      1.25,
+      1.25,
+      1.25,
+      1.25,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      0.0,
+      1.25,
+      2.5
+    ],
+    "median_alert_latency_s": 1.25,
+    "p95_alert_latency_s": 1.9499999999999993,
+    "missed_event_rate": 0.25,
+    "duplicate_alert_rate": 0.4090909090909091,
+    "duplicate_alerts": 9,
+    "matched_escalation_notifications": 9,
+    "matched_reminder_notifications": 0,
+    "state_transitions_per_minute": 18.653846153846153,
+    "median_recovery_s": 1.5,
+    "unrecovered_events": 0,
+    "execution_mean_ms": 0.36102802850356297,
+    "execution_p95_ms": 0.6850799999999991,
+    "cpu_one_core_percent": 88.57006813631227,
+    "python_peak_traced_bytes": 55443,
+    "wall_seconds": 0.564524799992796,
+    "recording_exposure_seconds": 312.0,
+    "precision_recall_curve": [
+      {
+        "threshold": 0.0,
+        "precision": 0.6666666666666666,
+        "recall": 1.0
+      },
+      {
+        "threshold": 0.05,
+        "precision": 0.6666666666666666,
+        "recall": 1.0
+      },
+      {
+        "threshold": 0.1,
+        "precision": 0.6666666666666666,
+        "recall": 1.0
+      },
+      {
+        "threshold": 0.15,
+        "precision": 0.7272727272727273,
+        "recall": 1.0
+      },
+      {
+        "threshold": 0.2,
+        "precision": 0.7272727272727273,
+        "recall": 1.0
+      },
+      {
+        "threshold": 0.25,
+        "precision": 0.8,
+        "recall": 1.0
+      },
+      {
+        "threshold": 0.3,
+        "precision": 0.8,
+        "recall": 1.0
+      },
+      {
+        "threshold": 0.35,
+        "precision": 0.8,
+        "recall": 1.0
+      },
+      {
+        "threshold": 0.4,
+        "precision": 0.8888888888888888,
+        "recall": 1.0
+      },
+      {
+        "threshold": 0.45,
+        "precision": 0.8888888888888888,
+        "recall": 1.0
+      },
+      {
+        "threshold": 0.5,
+        "precision": 0.9333333333333333,
+        "recall": 0.875
+      },
+      {
+        "threshold": 0.55,
+        "precision": 0.9230769230769231,
+        "recall": 0.75
+      },
+      {
+        "threshold": 0.6,
+        "precision": 0.9166666666666666,
+        "recall": 0.6875
+      },
+      {
+        "threshold": 0.65,
+        "precision": 0.9166666666666666,
+        "recall": 0.6875
+      },
+      {
+        "threshold": 0.7,
+        "precision": 0.9166666666666666,
+        "recall": 0.6875
+      },
+      {
+        "threshold": 0.75,
+        "precision": 1.0,
+        "recall": 0.6875
+      },
+      {
+        "threshold": 0.8,
+        "precision": 1.0,
+        "recall": 0.6875
+      },
+      {
+        "threshold": 0.85,
+        "precision": 1.0,
+        "recall": 0.6875
+      },
+      {
+        "threshold": 0.9,
+        "precision": 1.0,
+        "recall": 0.25
+      },
+      {
+        "threshold": 0.95,
+        "precision": 1.0,
+        "recall": 0.0625
+      },
+      {
+        "threshold": 1.0,
+        "precision": null,
+        "recall": 0.0
+      }
+    ],
+    "scenario_results": [
+      {
+        "scenario_id": "S01",
+        "name": "Normal urban activity",
+        "true_positives": 0,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S02",
+        "name": "Temporary visual false positive",
+        "true_positives": 0,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S03",
+        "name": "Static background misclassified as a person",
+        "true_positives": 0,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S04",
+        "name": "Ordinary hand waving",
+        "true_positives": 0,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S05",
+        "name": "Exercise or harmless physical interaction",
+        "true_positives": 0,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S06",
+        "name": "Sustained visual distress",
+        "true_positives": 0,
+        "missed_events": 1,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S07",
+        "name": "Strong acoustic distress",
+        "true_positives": 1,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S08",
+        "name": "Emergency keyword in a blind spot",
+        "true_positives": 0,
+        "missed_events": 1,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S09",
+        "name": "Visual emergency without acoustic evidence",
+        "true_positives": 1,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S10",
+        "name": "Correlated visual and temporal",
+        "true_positives": 0,
+        "missed_events": 1,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S11",
+        "name": "Correlated acoustic and keyword",
+        "true_positives": 0,
+        "missed_events": 1,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S12",
+        "name": "Camera unavailable",
+        "true_positives": 1,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S13",
+        "name": "Microphone unavailable",
+        "true_positives": 1,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S14",
+        "name": "All sensors unavailable",
+        "true_positives": 0,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S15",
+        "name": "Poor illumination",
+        "true_positives": 1,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S16",
+        "name": "High background noise",
+        "true_positives": 1,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S17",
+        "name": "Detection flickering",
+        "true_positives": 0,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S18",
+        "name": "Variable frame rate",
+        "true_positives": 1,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S19",
+        "name": "Stale or delayed evidence",
+        "true_positives": 0,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S20",
+        "name": "Out-of-order observations",
+        "true_positives": 0,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S21",
+        "name": "Multiple independent incidents",
+        "true_positives": 2,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S22",
+        "name": "Unrelated visual and acoustic observations",
+        "true_positives": 0,
+        "missed_events": 0,
+        "false_alarms": 1
+      },
+      {
+        "scenario_id": "S23",
+        "name": "Sudden strong emergency evidence",
+        "true_positives": 1,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S24",
+        "name": "Recovery after an emergency indication",
+        "true_positives": 1,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S25",
+        "name": "Sensor reconnection",
+        "true_positives": 1,
+        "missed_events": 0,
+        "false_alarms": 0
+      }
+    ],
+    "parameters": {
+      "tau": 1.0,
+      "min_coverage": 0.25,
+      "weights": [
+        0.35,
+        0.2,
+        0.2,
+        0.25
+      ],
+      "thresholds": [
+        0.4,
+        0.6,
+        0.8
+      ],
+      "min_reliability": 0.05,
+      "persistence": 0.5,
+      "hysteresis": 0.05,
+      "override_threshold": 0.95,
+      "association_window": 1.0
+    }
+  },
+  {
+    "algorithm": "M7",
+    "synthetic_only": true,
+    "event_confusion": {
+      "tp": 12,
+      "fn": 4,
+      "negative_window_fp": 1,
+      "negative_window_tn": 9
+    },
+    "precision": 0.9230769230769231,
+    "recall": 0.75,
+    "f1": 0.8275862068965517,
+    "false_positive_rate": 0.1,
+    "false_negative_rate": 0.25,
+    "false_alarms": 1,
+    "false_alarms_per_hour": 11.538461538461538,
+    "ttfa_seconds": [
+      0.0,
+      2.25,
+      2.0,
+      2.25,
+      2.25,
+      2.5,
+      2.0,
+      2.25,
+      2.5,
+      0.0,
+      2.25,
+      2.5
+    ],
+    "median_alert_latency_s": 2.25,
+    "p95_alert_latency_s": 2.5,
+    "missed_event_rate": 0.25,
+    "duplicate_alert_rate": 0.43478260869565216,
+    "duplicate_alerts": 10,
+    "matched_escalation_notifications": 10,
+    "matched_reminder_notifications": 0,
+    "state_transitions_per_minute": 21.73076923076923,
+    "median_recovery_s": 2.75,
+    "unrecovered_events": 0,
+    "execution_mean_ms": 0.28086492478226444,
+    "execution_p95_ms": 0.37550999999999984,
+    "cpu_one_core_percent": 96.4157894549202,
+    "python_peak_traced_bytes": 55379,
+    "wall_seconds": 0.43755799997597933,
+    "recording_exposure_seconds": 312.0,
+    "precision_recall_curve": [
+      {
+        "threshold": 0.0,
+        "precision": 0.6666666666666666,
+        "recall": 1.0
+      },
+      {
+        "threshold": 0.05,
+        "precision": 0.6666666666666666,
+        "recall": 1.0
+      },
+      {
+        "threshold": 0.1,
+        "precision": 0.6666666666666666,
+        "recall": 1.0
+      },
+      {
+        "threshold": 0.15,
+        "precision": 0.7272727272727273,
+        "recall": 1.0
+      },
+      {
+        "threshold": 0.2,
+        "precision": 0.7619047619047619,
+        "recall": 1.0
+      },
+      {
+        "threshold": 0.25,
+        "precision": 0.8,
+        "recall": 1.0
+      },
+      {
+        "threshold": 0.3,
+        "precision": 0.8,
+        "recall": 1.0
+      },
+      {
+        "threshold": 0.35,
+        "precision": 0.8888888888888888,
+        "recall": 1.0
+      },
+      {
+        "threshold": 0.4,
+        "precision": 0.8888888888888888,
+        "recall": 1.0
+      },
+      {
+        "threshold": 0.45,
+        "precision": 0.875,
+        "recall": 0.875
+      },
+      {
+        "threshold": 0.5,
+        "precision": 0.9333333333333333,
+        "recall": 0.875
+      },
+      {
+        "threshold": 0.55,
+        "precision": 0.9166666666666666,
+        "recall": 0.6875
+      },
+      {
+        "threshold": 0.6,
+        "precision": 0.9166666666666666,
+        "recall": 0.6875
+      },
+      {
+        "threshold": 0.65,
+        "precision": 0.9166666666666666,
+        "recall": 0.6875
+      },
+      {
+        "threshold": 0.7,
+        "precision": 0.9166666666666666,
+        "recall": 0.6875
+      },
+      {
+        "threshold": 0.75,
+        "precision": 1.0,
+        "recall": 0.6875
+      },
+      {
+        "threshold": 0.8,
+        "precision": 1.0,
+        "recall": 0.6875
+      },
+      {
+        "threshold": 0.85,
+        "precision": 1.0,
+        "recall": 0.25
+      },
+      {
+        "threshold": 0.9,
+        "precision": 1.0,
+        "recall": 0.0625
+      },
+      {
+        "threshold": 0.95,
+        "precision": null,
+        "recall": 0.0
+      },
+      {
+        "threshold": 1.0,
+        "precision": null,
+        "recall": 0.0
+      }
+    ],
+    "scenario_results": [
+      {
+        "scenario_id": "S01",
+        "name": "Normal urban activity",
+        "true_positives": 0,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S02",
+        "name": "Temporary visual false positive",
+        "true_positives": 0,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S03",
+        "name": "Static background misclassified as a person",
+        "true_positives": 0,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S04",
+        "name": "Ordinary hand waving",
+        "true_positives": 0,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S05",
+        "name": "Exercise or harmless physical interaction",
+        "true_positives": 0,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S06",
+        "name": "Sustained visual distress",
+        "true_positives": 0,
+        "missed_events": 1,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S07",
+        "name": "Strong acoustic distress",
+        "true_positives": 1,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S08",
+        "name": "Emergency keyword in a blind spot",
+        "true_positives": 0,
+        "missed_events": 1,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S09",
+        "name": "Visual emergency without acoustic evidence",
+        "true_positives": 1,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S10",
+        "name": "Correlated visual and temporal",
+        "true_positives": 0,
+        "missed_events": 1,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S11",
+        "name": "Correlated acoustic and keyword",
+        "true_positives": 0,
+        "missed_events": 1,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S12",
+        "name": "Camera unavailable",
+        "true_positives": 1,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S13",
+        "name": "Microphone unavailable",
+        "true_positives": 1,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S14",
+        "name": "All sensors unavailable",
+        "true_positives": 0,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S15",
+        "name": "Poor illumination",
+        "true_positives": 1,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S16",
+        "name": "High background noise",
+        "true_positives": 1,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S17",
+        "name": "Detection flickering",
+        "true_positives": 0,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S18",
+        "name": "Variable frame rate",
+        "true_positives": 1,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S19",
+        "name": "Stale or delayed evidence",
+        "true_positives": 0,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S20",
+        "name": "Out-of-order observations",
+        "true_positives": 0,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S21",
+        "name": "Multiple independent incidents",
+        "true_positives": 2,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S22",
+        "name": "Unrelated visual and acoustic observations",
+        "true_positives": 0,
+        "missed_events": 0,
+        "false_alarms": 1
+      },
+      {
+        "scenario_id": "S23",
+        "name": "Sudden strong emergency evidence",
+        "true_positives": 1,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S24",
+        "name": "Recovery after an emergency indication",
+        "true_positives": 1,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S25",
+        "name": "Sensor reconnection",
+        "true_positives": 1,
+        "missed_events": 0,
+        "false_alarms": 0
+      }
+    ],
+    "parameters": {
+      "tau": 2.0,
+      "min_coverage": 0.15,
+      "weights": [
+        0.35,
+        0.2,
+        0.2,
+        0.25
+      ],
+      "thresholds": [
+        0.4,
+        0.6,
+        0.8
+      ],
+      "min_reliability": 0.05,
+      "persistence": 0.5,
+      "hysteresis": 0.05,
+      "override_threshold": 0.95,
+      "association_window": 1.0
+    }
+  },
+  {
+    "algorithm": "M7",
+    "synthetic_only": true,
+    "event_confusion": {
+      "tp": 12,
+      "fn": 4,
+      "negative_window_fp": 1,
+      "negative_window_tn": 9
+    },
+    "precision": 0.9230769230769231,
+    "recall": 0.75,
+    "f1": 0.8275862068965517,
+    "false_positive_rate": 0.1,
+    "false_negative_rate": 0.25,
+    "false_alarms": 1,
+    "false_alarms_per_hour": 11.538461538461538,
+    "ttfa_seconds": [
+      0.0,
+      2.25,
+      2.0,
+      2.25,
+      2.25,
+      2.5,
+      2.0,
+      2.25,
+      2.5,
+      0.0,
+      2.25,
+      2.5
+    ],
+    "median_alert_latency_s": 2.25,
+    "p95_alert_latency_s": 2.5,
+    "missed_event_rate": 0.25,
+    "duplicate_alert_rate": 0.43478260869565216,
+    "duplicate_alerts": 10,
+    "matched_escalation_notifications": 10,
+    "matched_reminder_notifications": 0,
+    "state_transitions_per_minute": 21.73076923076923,
+    "median_recovery_s": 2.75,
+    "unrecovered_events": 0,
+    "execution_mean_ms": 0.2819892319873317,
+    "execution_p95_ms": 0.3808199999999995,
+    "cpu_one_core_percent": 96.34183075545133,
+    "python_peak_traced_bytes": 55379,
+    "wall_seconds": 0.43789389997255057,
+    "recording_exposure_seconds": 312.0,
+    "precision_recall_curve": [
+      {
+        "threshold": 0.0,
+        "precision": 0.6666666666666666,
+        "recall": 1.0
+      },
+      {
+        "threshold": 0.05,
+        "precision": 0.6666666666666666,
+        "recall": 1.0
+      },
+      {
+        "threshold": 0.1,
+        "precision": 0.6666666666666666,
+        "recall": 1.0
+      },
+      {
+        "threshold": 0.15,
+        "precision": 0.7272727272727273,
+        "recall": 1.0
+      },
+      {
+        "threshold": 0.2,
+        "precision": 0.7619047619047619,
+        "recall": 1.0
+      },
+      {
+        "threshold": 0.25,
+        "precision": 0.8,
+        "recall": 1.0
+      },
+      {
+        "threshold": 0.3,
+        "precision": 0.8,
+        "recall": 1.0
+      },
+      {
+        "threshold": 0.35,
+        "precision": 0.8888888888888888,
+        "recall": 1.0
+      },
+      {
+        "threshold": 0.4,
+        "precision": 0.8888888888888888,
+        "recall": 1.0
+      },
+      {
+        "threshold": 0.45,
+        "precision": 0.875,
+        "recall": 0.875
+      },
+      {
+        "threshold": 0.5,
+        "precision": 0.9333333333333333,
+        "recall": 0.875
+      },
+      {
+        "threshold": 0.55,
+        "precision": 0.9166666666666666,
+        "recall": 0.6875
+      },
+      {
+        "threshold": 0.6,
+        "precision": 0.9166666666666666,
+        "recall": 0.6875
+      },
+      {
+        "threshold": 0.65,
+        "precision": 0.9166666666666666,
+        "recall": 0.6875
+      },
+      {
+        "threshold": 0.7,
+        "precision": 0.9166666666666666,
+        "recall": 0.6875
+      },
+      {
+        "threshold": 0.75,
+        "precision": 1.0,
+        "recall": 0.6875
+      },
+      {
+        "threshold": 0.8,
+        "precision": 1.0,
+        "recall": 0.6875
+      },
+      {
+        "threshold": 0.85,
+        "precision": 1.0,
+        "recall": 0.25
+      },
+      {
+        "threshold": 0.9,
+        "precision": 1.0,
+        "recall": 0.0625
+      },
+      {
+        "threshold": 0.95,
+        "precision": null,
+        "recall": 0.0
+      },
+      {
+        "threshold": 1.0,
+        "precision": null,
+        "recall": 0.0
+      }
+    ],
+    "scenario_results": [
+      {
+        "scenario_id": "S01",
+        "name": "Normal urban activity",
+        "true_positives": 0,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S02",
+        "name": "Temporary visual false positive",
+        "true_positives": 0,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S03",
+        "name": "Static background misclassified as a person",
+        "true_positives": 0,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S04",
+        "name": "Ordinary hand waving",
+        "true_positives": 0,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S05",
+        "name": "Exercise or harmless physical interaction",
+        "true_positives": 0,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S06",
+        "name": "Sustained visual distress",
+        "true_positives": 0,
+        "missed_events": 1,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S07",
+        "name": "Strong acoustic distress",
+        "true_positives": 1,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S08",
+        "name": "Emergency keyword in a blind spot",
+        "true_positives": 0,
+        "missed_events": 1,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S09",
+        "name": "Visual emergency without acoustic evidence",
+        "true_positives": 1,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S10",
+        "name": "Correlated visual and temporal",
+        "true_positives": 0,
+        "missed_events": 1,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S11",
+        "name": "Correlated acoustic and keyword",
+        "true_positives": 0,
+        "missed_events": 1,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S12",
+        "name": "Camera unavailable",
+        "true_positives": 1,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S13",
+        "name": "Microphone unavailable",
+        "true_positives": 1,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S14",
+        "name": "All sensors unavailable",
+        "true_positives": 0,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S15",
+        "name": "Poor illumination",
+        "true_positives": 1,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S16",
+        "name": "High background noise",
+        "true_positives": 1,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S17",
+        "name": "Detection flickering",
+        "true_positives": 0,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S18",
+        "name": "Variable frame rate",
+        "true_positives": 1,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S19",
+        "name": "Stale or delayed evidence",
+        "true_positives": 0,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S20",
+        "name": "Out-of-order observations",
+        "true_positives": 0,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S21",
+        "name": "Multiple independent incidents",
+        "true_positives": 2,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S22",
+        "name": "Unrelated visual and acoustic observations",
+        "true_positives": 0,
+        "missed_events": 0,
+        "false_alarms": 1
+      },
+      {
+        "scenario_id": "S23",
+        "name": "Sudden strong emergency evidence",
+        "true_positives": 1,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S24",
+        "name": "Recovery after an emergency indication",
+        "true_positives": 1,
+        "missed_events": 0,
+        "false_alarms": 0
+      },
+      {
+        "scenario_id": "S25",
+        "name": "Sensor reconnection",
+        "true_positives": 1,
+        "missed_events": 0,
+        "false_alarms": 0
+      }
+    ],
+    "parameters": {
+      "tau": 2.0,
+      "min_coverage": 0.25,
+      "weights": [
+        0.35,
+        0.2,
+        0.2,
+        0.25
+      ],
+      "thresholds": [
+        0.4,
+        0.6,
+        0.8
+      ],
+      "min_reliability": 0.05,
+      "persistence": 0.5,
+      "hysteresis": 0.05,
+      "override_threshold": 0.95,
+      "association_window": 1.0
+    }
+  }
+]

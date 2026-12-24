@@ -1,0 +1,2019 @@
+[
+  {
+    "algorithm": "M7",
+    "synthetic_only": true,
+    "event_confusion": {
+      "tp": 1,
+      "fn": 0,
+      "negative_window_fp": 0,
+      "negative_window_tn": 0
+    },
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "false_positive_rate": null,
+    "false_negative_rate": 0.0,
+    "false_alarms": 0,
+    "false_alarms_per_hour": 0.0,
+    "ttfa_seconds": [
+      0.0
+    ],
+    "median_alert_latency_s": 0.0,
+    "p95_alert_latency_s": 0.0,
+    "missed_event_rate": 0.0,
+    "duplicate_alert_rate": 0.0,
+    "duplicate_alerts": 0,
+    "matched_escalation_notifications": 0,
+    "matched_reminder_notifications": 0,
+    "state_transitions_per_minute": 15.0,
+    "median_recovery_s": 1.75,
+    "unrecovered_events": 0,
+    "execution_mean_ms": 0.3750510204081633,
+    "execution_p95_ms": 0.4580399999999997,
+    "cpu_one_core_percent": 141.94480277894175,
+    "python_peak_traced_bytes": 72363,
+    "wall_seconds": 0.022015599999576807,
+    "recording_exposure_seconds": 12.0,
+    "precision_recall_curve": [
+      {
+        "threshold": 0.0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      {
+        "threshold": 0.05,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      {
+        "threshold": 0.1,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      {
+        "threshold": 0.15,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      {
+        "threshold": 0.2,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      {
+        "threshold": 0.25,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      {
+        "threshold": 0.3,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      {
+        "threshold": 0.35,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      {
+        "threshold": 0.4,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      {
+        "threshold": 0.45,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      {
+        "threshold": 0.5,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      {
+        "threshold": 0.55,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      {
+        "threshold": 0.6,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      {
+        "threshold": 0.65,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      {
+        "threshold": 0.7,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      {
+        "threshold": 0.75,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      {
+        "threshold": 0.8,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      {
+        "threshold": 0.85,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      {
+        "threshold": 0.9,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      {
+        "threshold": 0.95,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      {
+        "threshold": 1.0,
+        "precision": null,
+        "recall": 0.0
+      }
+    ],
+    "scenario_results": [
+      {
+        "scenario_id": "S23",
+        "name": "Sudden strong emergency evidence",
+        "true_positives": 1,
+        "missed_events": 0,
+        "false_alarms": 0
+      }
+    ],
+    "trace": [
+      {
+        "scenario_id": "S23",
+        "algorithm": "M7",
+        "incident_id": "S23-incident",
+        "timestamp": 0.0,
+        "version": "0.1.0-experimental",
+        "raw_scores": {
+          "V": 0.09859165797496544,
+          "T": 0.08879312053649464,
+          "A": 0.14848405033293322,
+          "K": 0.15219330092718025
+        },
+        "effective_weights": {
+          "V": 0.35,
+          "T": 0.2,
+          "A": 0.2,
+          "K": 0.25
+        },
+        "reliability_scores": {
+          "V": 1.0,
+          "T": 1.0,
+          "A": 1.0,
+          "K": 1.0
+        },
+        "evidence_coverage": 1.0,
+        "instantaneous_score": 0.12001083969691854,
+        "temporal_score": 0.12001083969691854,
+        "decision": "LOW_INDICATION",
+        "override_triggered": false,
+        "alert_emitted": false,
+        "human_verification_required": false,
+        "association_uncertain": false,
+        "missing_evidence": {},
+        "explanation": [
+          "Experimental indication only; human verification required for review states"
+        ],
+        "processing_latency_ms": 0.305800000205636
+      },
+      {
+        "scenario_id": "S23",
+        "algorithm": "M7",
+        "incident_id": "S23-incident",
+        "timestamp": 0.25,
+        "version": "0.1.0-experimental",
+        "raw_scores": {
+          "V": 0.1384441941798808,
+          "T": 0.1076022978048055,
+          "A": 0.08797159327632734,
+          "K": 0.08305891366817669
+        },
+        "effective_weights": {
+          "V": 0.35,
+          "T": 0.2,
+          "A": 0.2,
+          "K": 0.25
+        },
+        "reliability_scores": {
+          "V": 1.0,
+          "T": 1.0,
+          "A": 1.0,
+          "K": 1.0
+        },
+        "evidence_coverage": 1.0,
+        "instantaneous_score": 0.10833497459622903,
+        "temporal_score": 0.11742814747968211,
+        "decision": "LOW_INDICATION",
+        "override_triggered": false,
+        "alert_emitted": false,
+        "human_verification_required": false,
+        "association_uncertain": false,
+        "missing_evidence": {},
+        "explanation": [
+          "Experimental indication only; human verification required for review states"
+        ],
+        "processing_latency_ms": 0.249299977440387
+      },
+      {
+        "scenario_id": "S23",
+        "algorithm": "M7",
+        "incident_id": "S23-incident",
+        "timestamp": 0.5,
+        "version": "0.1.0-experimental",
+        "raw_scores": {
+          "V": 0.15170377825936612,
+          "T": 0.14289856595918543,
+          "A": 0.1279379770633911,
+          "K": 0.12085676278594032
+        },
+        "effective_weights": {
+          "V": 0.35,
+          "T": 0.2,
+          "A": 0.2,
+          "K": 0.25
+        },
+        "reliability_scores": {
+          "V": 1.0,
+          "T": 1.0,
+          "A": 1.0,
+          "K": 1.0
+        },
+        "evidence_coverage": 1.0,
+        "instantaneous_score": 0.13747782169177852,
+        "temporal_score": 0.12186311971507129,
+        "decision": "LOW_INDICATION",
+        "override_triggered": false,
+        "alert_emitted": false,
+        "human_verification_required": false,
+        "association_uncertain": false,
+        "missing_evidence": {},
+        "explanation": [
+          "Experimental indication only; human verification required for review states"
+        ],
+        "processing_latency_ms": 0.23340003099292517
+      },
+      {
+        "scenario_id": "S23",
+        "algorithm": "M7",
+        "incident_id": "S23-incident",
+        "timestamp": 0.75,
+        "version": "0.1.0-experimental",
+        "raw_scores": {
+          "V": 0.08630652854140627,
+          "T": 0.08715081875296772,
+          "A": 0.1502147479090711,
+          "K": 0.13029293753810556
+        },
+        "effective_weights": {
+          "V": 0.35,
+          "T": 0.2,
+          "A": 0.2,
+          "K": 0.25
+        },
+        "reliability_scores": {
+          "V": 1.0,
+          "T": 1.0,
+          "A": 1.0,
+          "K": 1.0
+        },
+        "evidence_coverage": 1.0,
+        "instantaneous_score": 0.11025363270642635,
+        "temporal_score": 0.11929511027981632,
+        "decision": "LOW_INDICATION",
+        "override_triggered": false,
+        "alert_emitted": false,
+        "human_verification_required": false,
+        "association_uncertain": false,
+        "missing_evidence": {},
+        "explanation": [
+          "Experimental indication only; human verification required for review states"
+        ],
+        "processing_latency_ms": 0.3318000235594809
+      },
+      {
+        "scenario_id": "S23",
+        "algorithm": "M7",
+        "incident_id": "S23-incident",
+        "timestamp": 1.0,
+        "version": "0.1.0-experimental",
+        "raw_scores": {
+          "V": 0.0890411817938844,
+          "T": 0.15259044374634567,
+          "A": 0.08971753976586098,
+          "K": 0.12518221761058684
+        },
+        "effective_weights": {
+          "V": 0.35,
+          "T": 0.2,
+          "A": 0.2,
+          "K": 0.25
+        },
+        "reliability_scores": {
+          "V": 1.0,
+          "T": 1.0,
+          "A": 1.0,
+          "K": 1.0
+        },
+        "evidence_coverage": 1.0,
+        "instantaneous_score": 0.11092156473294758,
+        "temporal_score": 0.11744288856193302,
+        "decision": "LOW_INDICATION",
+        "override_triggered": false,
+        "alert_emitted": false,
+        "human_verification_required": false,
+        "association_uncertain": false,
+        "missing_evidence": {},
+        "explanation": [
+          "Experimental indication only; human verification required for review states"
+        ],
+        "processing_latency_ms": 0.24419999681413174
+      },
+      {
+        "scenario_id": "S23",
+        "algorithm": "M7",
+        "incident_id": "S23-incident",
+        "timestamp": 1.25,
+        "version": "0.1.0-experimental",
+        "raw_scores": {
+          "V": 0.13128701184165556,
+          "T": 0.12538406462938195,
+          "A": 0.15589552984810978,
+          "K": 0.13515551434161271
+        },
+        "effective_weights": {
+          "V": 0.35,
+          "T": 0.2,
+          "A": 0.2,
+          "K": 0.25
+        },
+        "reliability_scores": {
+          "V": 1.0,
+          "T": 1.0,
+          "A": 1.0,
+          "K": 1.0
+        },
+        "evidence_coverage": 1.0,
+        "instantaneous_score": 0.13599525162548098,
+        "temporal_score": 0.12154665674376483,
+        "decision": "LOW_INDICATION",
+        "override_triggered": false,
+        "alert_emitted": false,
+        "human_verification_required": false,
+        "association_uncertain": false,
+        "missing_evidence": {},
+        "explanation": [
+          "Experimental indication only; human verification required for review states"
+        ],
+        "processing_latency_ms": 0.22369995713233948
+      },
+      {
+        "scenario_id": "S23",
+        "algorithm": "M7",
+        "incident_id": "S23-incident",
+        "timestamp": 1.5,
+        "version": "0.1.0-experimental",
+        "raw_scores": {
+          "V": 0.13789367126931582,
+          "T": 0.13888719386003617,
+          "A": 0.09570448430679634,
+          "K": 0.1128969964815063
+        },
+        "effective_weights": {
+          "V": 0.35,
+          "T": 0.2,
+          "A": 0.2,
+          "K": 0.25
+        },
+        "reliability_scores": {
+          "V": 1.0,
+          "T": 1.0,
+          "A": 1.0,
+          "K": 1.0
+        },
+        "evidence_coverage": 1.0,
+        "instantaneous_score": 0.12340536969800361,
+        "temporal_score": 0.1219578025937375,
+        "decision": "LOW_INDICATION",
+        "override_triggered": false,
+        "alert_emitted": false,
+        "human_verification_required": false,
+        "association_uncertain": false,
+        "missing_evidence": {},
+        "explanation": [
+          "Experimental indication only; human verification required for review states"
+        ],
+        "processing_latency_ms": 0.23210002109408379
+      },
+      {
+        "scenario_id": "S23",
+        "algorithm": "M7",
+        "incident_id": "S23-incident",
+        "timestamp": 1.75,
+        "version": "0.1.0-experimental",
+        "raw_scores": {
+          "V": 0.13452794549710576,
+          "T": 0.10159338519290434,
+          "A": 0.08959145557449741,
+          "K": 0.15101832466625464
+        },
+        "effective_weights": {
+          "V": 0.35,
+          "T": 0.2,
+          "A": 0.2,
+          "K": 0.25
+        },
+        "reliability_scores": {
+          "V": 1.0,
+          "T": 1.0,
+          "A": 1.0,
+          "K": 1.0
+        },
+        "evidence_coverage": 1.0,
+        "instantaneous_score": 0.12307633024403103,
+        "temporal_score": 0.1222052200340954,
+        "decision": "LOW_INDICATION",
+        "override_triggered": false,
+        "alert_emitted": false,
+        "human_verification_required": false,
+        "association_uncertain": false,
+        "missing_evidence": {},
+        "explanation": [
+          "Experimental indication only; human verification required for review states"
+        ],
+        "processing_latency_ms": 0.2829000004567206
+      },
+      {
+        "scenario_id": "S23",
+        "algorithm": "M7",
+        "incident_id": "S23-incident",
+        "timestamp": 2.0,
+        "version": "0.1.0-experimental",
+        "raw_scores": {
+          "V": 0.08307820127548805,
+          "T": 0.08741094196691418,
+          "A": 0.13093163190591392,
+          "K": 0.10328607142819543
+        },
+        "effective_weights": {
+          "V": 0.35,
+          "T": 0.2,
+          "A": 0.2,
+          "K": 0.25
+        },
+        "reliability_scores": {
+          "V": 1.0,
+          "T": 1.0,
+          "A": 1.0,
+          "K": 1.0
+        },
+        "evidence_coverage": 1.0,
+        "instantaneous_score": 0.0985674030780353,
+        "temporal_score": 0.11697655343351344,
+        "decision": "LOW_INDICATION",
+        "override_triggered": false,
+        "alert_emitted": false,
+        "human_verification_required": false,
+        "association_uncertain": false,
+        "missing_evidence": {},
+        "explanation": [
+          "Experimental indication only; human verification required for review states"
+        ],
+        "processing_latency_ms": 0.31289999606087804
+      },
+      {
+        "scenario_id": "S23",
+        "algorithm": "M7",
+        "incident_id": "S23-incident",
+        "timestamp": 2.25,
+        "version": "0.1.0-experimental",
+        "raw_scores": {
+          "V": 0.10927142802180853,
+          "T": 0.08678486343145342,
+          "A": 0.15736612264199085,
+          "K": 0.11371369161163229
+        },
+        "effective_weights": {
+          "V": 0.35,
+          "T": 0.2,
+          "A": 0.2,
+          "K": 0.25
+        },
+        "reliability_scores": {
+          "V": 1.0,
+          "T": 1.0,
+          "A": 1.0,
+          "K": 1.0
+        },
+        "evidence_coverage": 1.0,
+        "instantaneous_score": 0.11550361992522992,
+        "temporal_score": 0.11665074169489324,
+        "decision": "LOW_INDICATION",
+        "override_triggered": false,
+        "alert_emitted": false,
+        "human_verification_required": false,
+        "association_uncertain": false,
+        "missing_evidence": {},
+        "explanation": [
+          "Experimental indication only; human verification required for review states"
+        ],
+        "processing_latency_ms": 0.4634000360965729
+      },
+      {
+        "scenario_id": "S23",
+        "algorithm": "M7",
+        "incident_id": "S23-incident",
+        "timestamp": 2.5,
+        "version": "0.1.0-experimental",
+        "raw_scores": {
+          "V": 0.10771502349823321,
+          "T": 0.14552992018942792,
+          "A": 0.09928913553468599,
+          "K": 0.10208746075682255
+        },
+        "effective_weights": {
+          "V": 0.35,
+          "T": 0.2,
+          "A": 0.2,
+          "K": 0.25
+        },
+        "reliability_scores": {
+          "V": 1.0,
+          "T": 1.0,
+          "A": 1.0,
+          "K": 1.0
+        },
+        "evidence_coverage": 1.0,
+        "instantaneous_score": 0.11218593455841006,
+        "temporal_score": 0.11566312985256597,
+        "decision": "LOW_INDICATION",
+        "override_triggered": false,
+        "alert_emitted": false,
+        "human_verification_required": false,
+        "association_uncertain": false,
+        "missing_evidence": {},
+        "explanation": [
+          "Experimental indication only; human verification required for review states"
+        ],
+        "processing_latency_ms": 0.34250004682689905
+      },
+      {
+        "scenario_id": "S23",
+        "algorithm": "M7",
+        "incident_id": "S23-incident",
+        "timestamp": 2.75,
+        "version": "0.1.0-experimental",
+        "raw_scores": {
+          "V": 0.14539723850545172,
+          "T": 0.1359701665478973,
+          "A": 0.08030348548152244,
+          "K": 0.10584552441431114
+        },
+        "effective_weights": {
+          "V": 0.35,
+          "T": 0.2,
+          "A": 0.2,
+          "K": 0.25
+        },
+        "reliability_scores": {
+          "V": 1.0,
+          "T": 1.0,
+          "A": 1.0,
+          "K": 1.0
+        },
+        "evidence_coverage": 1.0,
+        "instantaneous_score": 0.12060514498636983,
+        "temporal_score": 0.11675629973021265,
+        "decision": "LOW_INDICATION",
+        "override_triggered": false,
+        "alert_emitted": false,
+        "human_verification_required": false,
+        "association_uncertain": false,
+        "missing_evidence": {},
+        "explanation": [
+          "Experimental indication only; human verification required for review states"
+        ],
+        "processing_latency_ms": 0.3404999733902514
+      },
+      {
+        "scenario_id": "S23",
+        "algorithm": "M7",
+        "incident_id": "S23-incident",
+        "timestamp": 3.0,
+        "version": "0.1.0-experimental",
+        "raw_scores": {
+          "V": 0.99,
+          "T": 0.99,
+          "A": 0.99,
+          "K": 0.99
+        },
+        "effective_weights": {
+          "V": 0.35,
+          "T": 0.2,
+          "A": 0.2,
+          "K": 0.25
+        },
+        "reliability_scores": {
+          "V": 1.0,
+          "T": 1.0,
+          "A": 1.0,
+          "K": 1.0
+        },
+        "evidence_coverage": 1.0,
+        "instantaneous_score": 0.99,
+        "temporal_score": 0.30991712241771846,
+        "decision": "URGENT_REVIEW",
+        "override_triggered": true,
+        "alert_emitted": true,
+        "human_verification_required": true,
+        "association_uncertain": false,
+        "missing_evidence": {},
+        "explanation": [
+          "Source-validated strong evidence requests expedited human review",
+          "Experimental indication only; human verification required for review states"
+        ],
+        "processing_latency_ms": 0.41340000461786985
+      },
+      {
+        "scenario_id": "S23",
+        "algorithm": "M7",
+        "incident_id": "S23-incident",
+        "timestamp": 3.25,
+        "version": "0.1.0-experimental",
+        "raw_scores": {
+          "V": 0.99,
+          "T": 0.99,
+          "A": 0.99,
+          "K": 0.99
+        },
+        "effective_weights": {
+          "V": 0.35,
+          "T": 0.2,
+          "A": 0.2,
+          "K": 0.25
+        },
+        "reliability_scores": {
+          "V": 1.0,
+          "T": 1.0,
+          "A": 1.0,
+          "K": 1.0
+        },
+        "evidence_coverage": 1.0,
+        "instantaneous_score": 0.99,
+        "temporal_score": 0.46035092238546477,
+        "decision": "URGENT_REVIEW",
+        "override_triggered": false,
+        "alert_emitted": false,
+        "human_verification_required": true,
+        "association_uncertain": false,
+        "missing_evidence": {},
+        "explanation": [
+          "Experimental indication only; human verification required for review states"
+        ],
+        "processing_latency_ms": 0.4126999992877245
+      },
+      {
+        "scenario_id": "S23",
+        "algorithm": "M7",
+        "incident_id": "S23-incident",
+        "timestamp": 3.5,
+        "version": "0.1.0-experimental",
+        "raw_scores": {
+          "V": 0.99,
+          "T": 0.99,
+          "A": 0.99,
+          "K": 0.99
+        },
+        "effective_weights": {
+          "V": 0.35,
+          "T": 0.2,
+          "A": 0.2,
+          "K": 0.25
+        },
+        "reliability_scores": {
+          "V": 1.0,
+          "T": 1.0,
+          "A": 1.0,
+          "K": 1.0
+        },
+        "evidence_coverage": 1.0,
+        "instantaneous_score": 0.99,
+        "temporal_score": 0.5775088836007527,
+        "decision": "URGENT_REVIEW",
+        "override_triggered": false,
+        "alert_emitted": false,
+        "human_verification_required": true,
+        "association_uncertain": false,
+        "missing_evidence": {},
+        "explanation": [
+          "Experimental indication only; human verification required for review states"
+        ],
+        "processing_latency_ms": 0.3991000121459365
+      },
+      {
+        "scenario_id": "S23",
+        "algorithm": "M7",
+        "incident_id": "S23-incident",
+        "timestamp": 3.75,
+        "version": "0.1.0-experimental",
+        "raw_scores": {
+          "V": 0.99,
+          "T": 0.99,
+          "A": 0.99,
+          "K": 0.99
+        },
+        "effective_weights": {
+          "V": 0.35,
+          "T": 0.2,
+          "A": 0.2,
+          "K": 0.25
+        },
+        "reliability_scores": {
+          "V": 1.0,
+          "T": 1.0,
+          "A": 1.0,
+          "K": 1.0
+        },
+        "evidence_coverage": 1.0,
+        "instantaneous_score": 0.99,
+        "temporal_score": 0.6687515955382682,
+        "decision": "URGENT_REVIEW",
+        "override_triggered": false,
+        "alert_emitted": false,
+        "human_verification_required": true,
+        "association_uncertain": false,
+        "missing_evidence": {},
+        "explanation": [
+          "Experimental indication only; human verification required for review states"
+        ],
+        "processing_latency_ms": 0.3882000455632806
+      },
+      {
+        "scenario_id": "S23",
+        "algorithm": "M7",
+        "incident_id": "S23-incident",
+        "timestamp": 4.0,
+        "version": "0.1.0-experimental",
+        "raw_scores": {
+          "V": 0.99,
+          "T": 0.99,
+          "A": 0.99,
+          "K": 0.99
+        },
+        "effective_weights": {
+          "V": 0.35,
+          "T": 0.2,
+          "A": 0.2,
+          "K": 0.25
+        },
+        "reliability_scores": {
+          "V": 1.0,
+          "T": 1.0,
+          "A": 1.0,
+          "K": 1.0
+        },
+        "evidence_coverage": 1.0,
+        "instantaneous_score": 0.99,
+        "temporal_score": 0.739811491044764,
+        "decision": "URGENT_REVIEW",
+        "override_triggered": false,
+        "alert_emitted": false,
+        "human_verification_required": true,
+        "association_uncertain": false,
+        "missing_evidence": {},
+        "explanation": [
+          "Experimental indication only; human verification required for review states"
+        ],
+        "processing_latency_ms": 0.5410999874584377
+      },
+      {
+        "scenario_id": "S23",
+        "algorithm": "M7",
+        "incident_id": "S23-incident",
+        "timestamp": 4.25,
+        "version": "0.1.0-experimental",
+        "raw_scores": {
+          "V": 0.99,
+          "T": 0.99,
+          "A": 0.99,
+          "K": 0.99
+        },
+        "effective_weights": {
+          "V": 0.35,
+          "T": 0.2,
+          "A": 0.2,
+          "K": 0.25
+        },
+        "reliability_scores": {
+          "V": 1.0,
+          "T": 1.0,
+          "A": 1.0,
+          "K": 1.0
+        },
+        "evidence_coverage": 1.0,
+        "instantaneous_score": 0.99,
+        "temporal_score": 0.7951529933101951,
+        "decision": "URGENT_REVIEW",
+        "override_triggered": false,
+        "alert_emitted": false,
+        "human_verification_required": true,
+        "association_uncertain": false,
+        "missing_evidence": {},
+        "explanation": [
+          "Experimental indication only; human verification required for review states"
+        ],
+        "processing_latency_ms": 0.3937000292353332
+      },
+      {
+        "scenario_id": "S23",
+        "algorithm": "M7",
+        "incident_id": "S23-incident",
+        "timestamp": 4.5,
+        "version": "0.1.0-experimental",
+        "raw_scores": {
+          "V": 0.99,
+          "T": 0.99,
+          "A": 0.99,
+          "K": 0.99
+        },
+        "effective_weights": {
+          "V": 0.35,
+          "T": 0.2,
+          "A": 0.2,
+          "K": 0.25
+        },
+        "reliability_scores": {
+          "V": 1.0,
+          "T": 1.0,
+          "A": 1.0,
+          "K": 1.0
+        },
+        "evidence_coverage": 1.0,
+        "instantaneous_score": 0.99,
+        "temporal_score": 0.8382529986108607,
+        "decision": "URGENT_REVIEW",
+        "override_triggered": false,
+        "alert_emitted": false,
+        "human_verification_required": true,
+        "association_uncertain": false,
+        "missing_evidence": {},
+        "explanation": [
+          "Experimental indication only; human verification required for review states"
+        ],
+        "processing_latency_ms": 0.38599997060373425
+      },
+      {
+        "scenario_id": "S23",
+        "algorithm": "M7",
+        "incident_id": "S23-incident",
+        "timestamp": 4.75,
+        "version": "0.1.0-experimental",
+        "raw_scores": {
+          "V": 0.99,
+          "T": 0.99,
+          "A": 0.99,
+          "K": 0.99
+        },
+        "effective_weights": {
+          "V": 0.35,
+          "T": 0.2,
+          "A": 0.2,
+          "K": 0.25
+        },
+        "reliability_scores": {
+          "V": 1.0,
+          "T": 1.0,
+          "A": 1.0,
+          "K": 1.0
+        },
+        "evidence_coverage": 1.0,
+        "instantaneous_score": 0.99,
+        "temporal_score": 0.8718193164894008,
+        "decision": "URGENT_REVIEW",
+        "override_triggered": false,
+        "alert_emitted": false,
+        "human_verification_required": true,
+        "association_uncertain": false,
+        "missing_evidence": {},
+        "explanation": [
+          "Experimental indication only; human verification required for review states"
+        ],
+        "processing_latency_ms": 0.4819000023417175
+      },
+      {
+        "scenario_id": "S23",
+        "algorithm": "M7",
+        "incident_id": "S23-incident",
+        "timestamp": 5.0,
+        "version": "0.1.0-experimental",
+        "raw_scores": {
+          "V": 0.99,
+          "T": 0.99,
+          "A": 0.99,
+          "K": 0.99
+        },
+        "effective_weights": {
+          "V": 0.35,
+          "T": 0.2,
+          "A": 0.2,
+          "K": 0.25
+        },
+        "reliability_scores": {
+          "V": 1.0,
+          "T": 1.0,
+          "A": 1.0,
+          "K": 1.0
+        },
+        "evidence_coverage": 1.0,
+        "instantaneous_score": 0.99,
+        "temporal_score": 0.8979607911380315,
+        "decision": "URGENT_REVIEW",
+        "override_triggered": false,
+        "alert_emitted": false,
+        "human_verification_required": true,
+        "association_uncertain": false,
+        "missing_evidence": {},
+        "explanation": [
+          "Experimental indication only; human verification required for review states"
+        ],
+        "processing_latency_ms": 0.4064000095240772
+      },
+      {
+        "scenario_id": "S23",
+        "algorithm": "M7",
+        "incident_id": "S23-incident",
+        "timestamp": 5.25,
+        "version": "0.1.0-experimental",
+        "raw_scores": {
+          "V": 0.99,
+          "T": 0.99,
+          "A": 0.99,
+          "K": 0.99
+        },
+        "effective_weights": {
+          "V": 0.35,
+          "T": 0.2,
+          "A": 0.2,
+          "K": 0.25
+        },
+        "reliability_scores": {
+          "V": 1.0,
+          "T": 1.0,
+          "A": 1.0,
+          "K": 1.0
+        },
+        "evidence_coverage": 1.0,
+        "instantaneous_score": 0.99,
+        "temporal_score": 0.9183197920650263,
+        "decision": "URGENT_REVIEW",
+        "override_triggered": false,
+        "alert_emitted": false,
+        "human_verification_required": true,
+        "association_uncertain": false,
+        "missing_evidence": {},
+        "explanation": [
+          "Experimental indication only; human verification required for review states"
+        ],
+        "processing_latency_ms": 0.3994000144302845
+      },
+      {
+        "scenario_id": "S23",
+        "algorithm": "M7",
+        "incident_id": "S23-incident",
+        "timestamp": 5.5,
+        "version": "0.1.0-experimental",
+        "raw_scores": {
+          "V": 0.99,
+          "T": 0.99,
+          "A": 0.99,
+          "K": 0.99
+        },
+        "effective_weights": {
+          "V": 0.35,
+          "T": 0.2,
+          "A": 0.2,
+          "K": 0.25
+        },
+        "reliability_scores": {
+          "V": 1.0,
+          "T": 1.0,
+          "A": 1.0,
+          "K": 1.0
+        },
+        "evidence_coverage": 1.0,
+        "instantaneous_score": 0.99,
+        "temporal_score": 0.9341753979295214,
+        "decision": "URGENT_REVIEW",
+        "override_triggered": false,
+        "alert_emitted": false,
+        "human_verification_required": true,
+        "association_uncertain": false,
+        "missing_evidence": {},
+        "explanation": [
+          "Experimental indication only; human verification required for review states"
+        ],
+        "processing_latency_ms": 0.40069996612146497
+      },
+      {
+        "scenario_id": "S23",
+        "algorithm": "M7",
+        "incident_id": "S23-incident",
+        "timestamp": 5.75,
+        "version": "0.1.0-experimental",
+        "raw_scores": {
+          "V": 0.99,
+          "T": 0.99,
+          "A": 0.99,
+          "K": 0.99
+        },
+        "effective_weights": {
+          "V": 0.35,
+          "T": 0.2,
+          "A": 0.2,
+          "K": 0.25
+        },
+        "reliability_scores": {
+          "V": 1.0,
+          "T": 1.0,
+          "A": 1.0,
+          "K": 1.0
+        },
+        "evidence_coverage": 1.0,
+        "instantaneous_score": 0.99,
+        "temporal_score": 0.9465237561928618,
+        "decision": "URGENT_REVIEW",
+        "override_triggered": false,
+        "alert_emitted": false,
+        "human_verification_required": true,
+        "association_uncertain": false,
+        "missing_evidence": {},
+        "explanation": [
+          "Experimental indication only; human verification required for review states"
+        ],
+        "processing_latency_ms": 0.42019999818876386
+      },
+      {
+        "scenario_id": "S23",
+        "algorithm": "M7",
+        "incident_id": "S23-incident",
+        "timestamp": 6.0,
+        "version": "0.1.0-experimental",
+        "raw_scores": {
+          "V": 0.99,
+          "T": 0.99,
+          "A": 0.99,
+          "K": 0.99
+        },
+        "effective_weights": {
+          "V": 0.35,
+          "T": 0.2,
+          "A": 0.2,
+          "K": 0.25
+        },
+        "reliability_scores": {
+          "V": 1.0,
+          "T": 1.0,
+          "A": 1.0,
+          "K": 1.0
+        },
+        "evidence_coverage": 1.0,
+        "instantaneous_score": 0.99,
+        "temporal_score": 0.9561406672779975,
+        "decision": "URGENT_REVIEW",
+        "override_triggered": false,
+        "alert_emitted": false,
+        "human_verification_required": true,
+        "association_uncertain": false,
+        "missing_evidence": {},
+        "explanation": [
+          "Experimental indication only; human verification required for review states"
+        ],
+        "processing_latency_ms": 0.4075999604538083
+      },
+      {
+        "scenario_id": "S23",
+        "algorithm": "M7",
+        "incident_id": "S23-incident",
+        "timestamp": 6.25,
+        "version": "0.1.0-experimental",
+        "raw_scores": {
+          "V": 0.99,
+          "T": 0.99,
+          "A": 0.99,
+          "K": 0.99
+        },
+        "effective_weights": {
+          "V": 0.35,
+          "T": 0.2,
+          "A": 0.2,
+          "K": 0.25
+        },
+        "reliability_scores": {
+          "V": 1.0,
+          "T": 1.0,
+          "A": 1.0,
+          "K": 1.0
+        },
+        "evidence_coverage": 1.0,
+        "instantaneous_score": 0.99,
+        "temporal_score": 0.9636303251618292,
+        "decision": "URGENT_REVIEW",
+        "override_triggered": false,
+        "alert_emitted": false,
+        "human_verification_required": true,
+        "association_uncertain": false,
+        "missing_evidence": {},
+        "explanation": [
+          "Experimental indication only; human verification required for review states"
+        ],
+        "processing_latency_ms": 0.4178000381216407
+      },
+      {
+        "scenario_id": "S23",
+        "algorithm": "M7",
+        "incident_id": "S23-incident",
+        "timestamp": 6.5,
+        "version": "0.1.0-experimental",
+        "raw_scores": {
+          "V": 0.99,
+          "T": 0.99,
+          "A": 0.99,
+          "K": 0.99
+        },
+        "effective_weights": {
+          "V": 0.35,
+          "T": 0.2,
+          "A": 0.2,
+          "K": 0.25
+        },
+        "reliability_scores": {
+          "V": 1.0,
+          "T": 1.0,
+          "A": 1.0,
+          "K": 1.0
+        },
+        "evidence_coverage": 1.0,
+        "instantaneous_score": 0.99,
+        "temporal_score": 0.9694632765866943,
+        "decision": "URGENT_REVIEW",
+        "override_triggered": false,
+        "alert_emitted": false,
+        "human_verification_required": true,
+        "association_uncertain": false,
+        "missing_evidence": {},
+        "explanation": [
+          "Experimental indication only; human verification required for review states"
+        ],
+        "processing_latency_ms": 0.3932000254280865
+      },
+      {
+        "scenario_id": "S23",
+        "algorithm": "M7",
+        "incident_id": "S23-incident",
+        "timestamp": 6.75,
+        "version": "0.1.0-experimental",
+        "raw_scores": {
+          "V": 0.99,
+          "T": 0.99,
+          "A": 0.99,
+          "K": 0.99
+        },
+        "effective_weights": {
+          "V": 0.35,
+          "T": 0.2,
+          "A": 0.2,
+          "K": 0.25
+        },
+        "reliability_scores": {
+          "V": 1.0,
+          "T": 1.0,
+          "A": 1.0,
+          "K": 1.0
+        },
+        "evidence_coverage": 1.0,
+        "instantaneous_score": 0.99,
+        "temporal_score": 0.9740059837239967,
+        "decision": "URGENT_REVIEW",
+        "override_triggered": false,
+        "alert_emitted": false,
+        "human_verification_required": true,
+        "association_uncertain": false,
+        "missing_evidence": {},
+        "explanation": [
+          "Experimental indication only; human verification required for review states"
+        ],
+        "processing_latency_ms": 0.388299988117069
+      },
+      {
+        "scenario_id": "S23",
+        "algorithm": "M7",
+        "incident_id": "S23-incident",
+        "timestamp": 7.0,
+        "version": "0.1.0-experimental",
+        "raw_scores": {
+          "V": 0.99,
+          "T": 0.99,
+          "A": 0.99,
+          "K": 0.99
+        },
+        "effective_weights": {
+          "V": 0.35,
+          "T": 0.2,
+          "A": 0.2,
+          "K": 0.25
+        },
+        "reliability_scores": {
+          "V": 1.0,
+          "T": 1.0,
+          "A": 1.0,
+          "K": 1.0
+        },
+        "evidence_coverage": 1.0,
+        "instantaneous_score": 0.99,
+        "temporal_score": 0.9775438475997918,
+        "decision": "URGENT_REVIEW",
+        "override_triggered": false,
+        "alert_emitted": false,
+        "human_verification_required": true,
+        "association_uncertain": false,
+        "missing_evidence": {},
+        "explanation": [
+          "Experimental indication only; human verification required for review states"
+        ],
+        "processing_latency_ms": 0.39190001552924514
+      },
+      {
+        "scenario_id": "S23",
+        "algorithm": "M7",
+        "incident_id": "S23-incident",
+        "timestamp": 7.25,
+        "version": "0.1.0-experimental",
+        "raw_scores": {
+          "V": 0.99,
+          "T": 0.99,
+          "A": 0.99,
+          "K": 0.99
+        },
+        "effective_weights": {
+          "V": 0.35,
+          "T": 0.2,
+          "A": 0.2,
+          "K": 0.25
+        },
+        "reliability_scores": {
+          "V": 1.0,
+          "T": 1.0,
+          "A": 1.0,
+          "K": 1.0
+        },
+        "evidence_coverage": 1.0,
+        "instantaneous_score": 0.99,
+        "temporal_score": 0.9802991387566612,
+        "decision": "URGENT_REVIEW",
+        "override_triggered": false,
+        "alert_emitted": false,
+        "human_verification_required": true,
+        "association_uncertain": false,
+        "missing_evidence": {},
+        "explanation": [
+          "Experimental indication only; human verification required for review states"
+        ],
+        "processing_latency_ms": 0.38510002195835114
+      },
+      {
+        "scenario_id": "S23",
+        "algorithm": "M7",
+        "incident_id": "S23-incident",
+        "timestamp": 7.5,
+        "version": "0.1.0-experimental",
+        "raw_scores": {
+          "V": 0.99,
+          "T": 0.99,
+          "A": 0.99,
+          "K": 0.99
+        },
+        "effective_weights": {
+          "V": 0.35,
+          "T": 0.2,
+          "A": 0.2,
+          "K": 0.25
+        },
+        "reliability_scores": {
+          "V": 1.0,
+          "T": 1.0,
+          "A": 1.0,
+          "K": 1.0
+        },
+        "evidence_coverage": 1.0,
+        "instantaneous_score": 0.99,
+        "temporal_score": 0.9824449616672207,
+        "decision": "URGENT_REVIEW",
+        "override_triggered": false,
+        "alert_emitted": false,
+        "human_verification_required": true,
+        "association_uncertain": false,
+        "missing_evidence": {},
+        "explanation": [
+          "Experimental indication only; human verification required for review states"
+        ],
+        "processing_latency_ms": 0.3968999953940511
+      },
+      {
+        "scenario_id": "S23",
+        "algorithm": "M7",
+        "incident_id": "S23-incident",
+        "timestamp": 7.75,
+        "version": "0.1.0-experimental",
+        "raw_scores": {
+          "V": 0.99,
+          "T": 0.99,
+          "A": 0.99,
+          "K": 0.99
+        },
+        "effective_weights": {
+          "V": 0.35,
+          "T": 0.2,
+          "A": 0.2,
+          "K": 0.25
+        },
+        "reliability_scores": {
+          "V": 1.0,
+          "T": 1.0,
+          "A": 1.0,
+          "K": 1.0
+        },
+        "evidence_coverage": 1.0,
+        "instantaneous_score": 0.99,
+        "temporal_score": 0.9841161302302971,
+        "decision": "URGENT_REVIEW",
+        "override_triggered": false,
+        "alert_emitted": false,
+        "human_verification_required": true,
+        "association_uncertain": false,
+        "missing_evidence": {},
+        "explanation": [
+          "Experimental indication only; human verification required for review states"
+        ],
+        "processing_latency_ms": 0.3980000037699938
+      },
+      {
+        "scenario_id": "S23",
+        "algorithm": "M7",
+        "incident_id": "S23-incident",
+        "timestamp": 8.0,
+        "version": "0.1.0-experimental",
+        "raw_scores": {
+          "V": 0.99,
+          "T": 0.99,
+          "A": 0.99,
+          "K": 0.99
+        },
+        "effective_weights": {
+          "V": 0.35,
+          "T": 0.2,
+          "A": 0.2,
+          "K": 0.25
+        },
+        "reliability_scores": {
+          "V": 1.0,
+          "T": 1.0,
+          "A": 1.0,
+          "K": 1.0
+        },
+        "evidence_coverage": 1.0,
+        "instantaneous_score": 0.99,
+        "temporal_score": 0.9854176376158652,
+        "decision": "URGENT_REVIEW",
+        "override_triggered": false,
+        "alert_emitted": false,
+        "human_verification_required": true,
+        "association_uncertain": false,
+        "missing_evidence": {},
+        "explanation": [
+          "Experimental indication only; human verification required for review states"
+        ],
+        "processing_latency_ms": 0.40610000723972917
+      },
+      {
+        "scenario_id": "S23",
+        "algorithm": "M7",
+        "incident_id": "S23-incident",
+        "timestamp": 8.25,
+        "version": "0.1.0-experimental",
+        "raw_scores": {
+          "V": 0.0884171879623758,
+          "T": 0.1009068648846708,
+          "A": 0.14834875979523204,
+          "K": 0.13007949211351638
+        },
+        "effective_weights": {
+          "V": 0.35,
+          "T": 0.2,
+          "A": 0.2,
+          "K": 0.25
+        },
+        "reliability_scores": {
+          "V": 1.0,
+          "T": 1.0,
+          "A": 1.0,
+          "K": 1.0
+        },
+        "evidence_coverage": 1.0,
+        "instantaneous_score": 0.11331701375119119,
+        "temporal_score": 0.79250966253406,
+        "decision": "URGENT_REVIEW",
+        "override_triggered": false,
+        "alert_emitted": false,
+        "human_verification_required": true,
+        "association_uncertain": false,
+        "missing_evidence": {},
+        "explanation": [
+          "Experimental indication only; human verification required for review states"
+        ],
+        "processing_latency_ms": 0.3524000057950616
+      },
+      {
+        "scenario_id": "S23",
+        "algorithm": "M7",
+        "incident_id": "S23-incident",
+        "timestamp": 8.5,
+        "version": "0.1.0-experimental",
+        "raw_scores": {
+          "V": 0.15902453218072554,
+          "T": 0.15927644476111122,
+          "A": 0.1161126838301988,
+          "K": 0.13746133563119806
+        },
+        "effective_weights": {
+          "V": 0.35,
+          "T": 0.2,
+          "A": 0.2,
+          "K": 0.25
+        },
+        "reliability_scores": {
+          "V": 1.0,
+          "T": 1.0,
+          "A": 1.0,
+          "K": 1.0
+        },
+        "evidence_coverage": 1.0,
+        "instantaneous_score": 0.14510174588931546,
+        "temporal_score": 0.6493035383388692,
+        "decision": "URGENT_REVIEW",
+        "override_triggered": false,
+        "alert_emitted": false,
+        "human_verification_required": true,
+        "association_uncertain": false,
+        "missing_evidence": {},
+        "explanation": [
+          "Experimental indication only; human verification required for review states"
+        ],
+        "processing_latency_ms": 0.3712000325322151
+      },
+      {
+        "scenario_id": "S23",
+        "algorithm": "M7",
+        "incident_id": "S23-incident",
+        "timestamp": 8.75,
+        "version": "0.1.0-experimental",
+        "raw_scores": {
+          "V": 0.12951703344731116,
+          "T": 0.1387394634044866,
+          "A": 0.0822073920702581,
+          "K": 0.11603271737541554
+        },
+        "effective_weights": {
+          "V": 0.35,
+          "T": 0.2,
+          "A": 0.2,
+          "K": 0.25
+        },
+        "reliability_scores": {
+          "V": 1.0,
+          "T": 1.0,
+          "A": 1.0,
+          "K": 1.0
+        },
+        "evidence_coverage": 1.0,
+        "instantaneous_score": 0.11852851214536173,
+        "temporal_score": 0.5318965181796108,
+        "decision": "URGENT_REVIEW",
+        "override_triggered": false,
+        "alert_emitted": false,
+        "human_verification_required": true,
+        "association_uncertain": false,
+        "missing_evidence": {},
+        "explanation": [
+          "Experimental indication only; human verification required for review states"
+        ],
+        "processing_latency_ms": 0.42019999818876386
+      },
+      {
+        "scenario_id": "S23",
+        "algorithm": "M7",
+        "incident_id": "S23-incident",
+        "timestamp": 9.0,
+        "version": "0.1.0-experimental",
+        "raw_scores": {
+          "V": 0.11067198032488874,
+          "T": 0.15324820241853226,
+          "A": 0.1161592507503301,
+          "K": 0.15780182421228123
+        },
+        "effective_weights": {
+          "V": 0.35,
+          "T": 0.2,
+          "A": 0.2,
+          "K": 0.25
+        },
+        "reliability_scores": {
+          "V": 1.0,
+          "T": 1.0,
+          "A": 1.0,
+          "K": 1.0
+        },
+        "evidence_coverage": 1.0,
+        "instantaneous_score": 0.13206713980055385,
+        "temporal_score": 0.4434545727771165,
+        "decision": "URGENT_REVIEW",
+        "override_triggered": false,
+        "alert_emitted": false,
+        "human_verification_required": true,
+        "association_uncertain": false,
+        "missing_evidence": {},
+        "explanation": [
+          "Experimental indication only; human verification required for review states"
+        ],
+        "processing_latency_ms": 0.35450002178549767
+      },
+      {
+        "scenario_id": "S23",
+        "algorithm": "M7",
+        "incident_id": "S23-incident",
+        "timestamp": 9.25,
+        "version": "0.1.0-experimental",
+        "raw_scores": {
+          "V": 0.09732738541525124,
+          "T": 0.10137952548373466,
+          "A": 0.15236071510957463,
+          "K": 0.11855477508011217
+        },
+        "effective_weights": {
+          "V": 0.35,
+          "T": 0.2,
+          "A": 0.2,
+          "K": 0.25
+        },
+        "reliability_scores": {
+          "V": 1.0,
+          "T": 1.0,
+          "A": 1.0,
+          "K": 1.0
+        },
+        "evidence_coverage": 1.0,
+        "instantaneous_score": 0.11445132678402783,
+        "temporal_score": 0.3706793123964793,
+        "decision": "URGENT_REVIEW",
+        "override_triggered": false,
+        "alert_emitted": false,
+        "human_verification_required": true,
+        "association_uncertain": false,
+        "missing_evidence": {},
+        "explanation": [
+          "Experimental indication only; human verification required for review states"
+        ],
+        "processing_latency_ms": 0.3557000309228897
+      },
+      {
+        "scenario_id": "S23",
+        "algorithm": "M7",
+        "incident_id": "S23-incident",
+        "timestamp": 9.5,
+        "version": "0.1.0-experimental",
+        "raw_scores": {
+          "V": 0.13336096233622616,
+          "T": 0.14685844161822723,
+          "A": 0.08277893452395295,
+          "K": 0.09047140620553237
+        },
+        "effective_weights": {
+          "V": 0.35,
+          "T": 0.2,
+          "A": 0.2,
+          "K": 0.25
+        },
+        "reliability_scores": {
+          "V": 1.0,
+          "T": 1.0,
+          "A": 1.0,
+          "K": 1.0
+        },
+        "evidence_coverage": 1.0,
+        "instantaneous_score": 0.11522166359749828,
+        "temporal_score": 0.31417228052372465,
+        "decision": "URGENT_REVIEW",
+        "override_triggered": false,
+        "alert_emitted": false,
+        "human_verification_required": true,
+        "association_uncertain": false,
+        "missing_evidence": {},
+        "explanation": [
+          "Experimental indication only; human verification required for review states"
+        ],
+        "processing_latency_ms": 0.3434999962337315
+      },
+      {
+        "scenario_id": "S23",
+        "algorithm": "M7",
+        "incident_id": "S23-incident",
+        "timestamp": 9.75,
+        "version": "0.1.0-experimental",
+        "raw_scores": {
+          "V": 0.14745902360101326,
+          "T": 0.08883045609845118,
+          "A": 0.14090402345399447,
+          "K": 0.143939693625654
+        },
+        "effective_weights": {
+          "V": 0.35,
+          "T": 0.2,
+          "A": 0.2,
+          "K": 0.25
+        },
+        "reliability_scores": {
+          "V": 1.0,
+          "T": 1.0,
+          "A": 1.0,
+          "K": 1.0
+        },
+        "evidence_coverage": 1.0,
+        "instantaneous_score": 0.13354247757725726,
+        "temporal_score": 0.2742171095579996,
+        "decision": "RESOLVED",
+        "override_triggered": false,
+        "alert_emitted": false,
+        "human_verification_required": false,
+        "association_uncertain": false,
+        "missing_evidence": {},
+        "explanation": [
+          "Experimental indication only; human verification required for review states"
+        ],
+        "processing_latency_ms": 0.3355999942868948
+      },
+      {
+        "scenario_id": "S23",
+        "algorithm": "M7",
+        "incident_id": "S23-incident",
+        "timestamp": 10.0,
+        "version": "0.1.0-experimental",
+        "raw_scores": {
+          "V": 0.14640269224519387,
+          "T": 0.13068108440587914,
+          "A": 0.13952644015371163,
+          "K": 0.09895507758119264
+        },
+        "effective_weights": {
+          "V": 0.35,
+          "T": 0.2,
+          "A": 0.2,
+          "K": 0.25
+        },
+        "reliability_scores": {
+          "V": 1.0,
+          "T": 1.0,
+          "A": 1.0,
+          "K": 1.0
+        },
+        "evidence_coverage": 1.0,
+        "instantaneous_score": 0.13002121659303417,
+        "temporal_score": 0.24232109094982973,
+        "decision": "LOW_INDICATION",
+        "override_triggered": false,
+        "alert_emitted": false,
+        "human_verification_required": false,
+        "association_uncertain": false,
+        "missing_evidence": {},
+        "explanation": [
+          "Experimental indication only; human verification required for review states"
+        ],
+        "processing_latency_ms": 0.3451000084169209
+      },
+      {
+        "scenario_id": "S23",
+        "algorithm": "M7",
+        "incident_id": "S23-incident",
+        "timestamp": 10.25,
+        "version": "0.1.0-experimental",
+        "raw_scores": {
+          "V": 0.1295440396316921,
+          "T": 0.09822609733050484,
+          "A": 0.08841602099168858,
+          "K": 0.1400865182669421
+        },
+        "effective_weights": {
+          "V": 0.35,
+          "T": 0.2,
+          "A": 0.2,
+          "K": 0.25
+        },
+        "reliability_scores": {
+          "V": 1.0,
+          "T": 1.0,
+          "A": 1.0,
+          "K": 1.0
+        },
+        "evidence_coverage": 1.0,
+        "instantaneous_score": 0.11769046710226644,
+        "temporal_score": 0.21475289454942642,
+        "decision": "LOW_INDICATION",
+        "override_triggered": false,
+        "alert_emitted": false,
+        "human_verification_required": false,
+        "association_uncertain": false,
+        "missing_evidence": {},
+        "explanation": [
+          "Experimental indication only; human verification required for review states"
+        ],
+        "processing_latency_ms": 0.33380003878846765
+      },
+      {
+        "scenario_id": "S23",
+        "algorithm": "M7",
+        "incident_id": "S23-incident",
+        "timestamp": 10.5,
+        "version": "0.1.0-experimental",
+        "raw_scores": {
+          "V": 0.10420193568790927,
+          "T": 0.15418224691408325,
+          "A": 0.09340417661494399,
+          "K": 0.09839768318585795
+        },
+        "effective_weights": {
+          "V": 0.35,
+          "T": 0.2,
+          "A": 0.2,
+          "K": 0.25
+        },
+        "reliability_scores": {
+          "V": 1.0,
+          "T": 1.0,
+          "A": 1.0,
+          "K": 1.0
+        },
+        "evidence_coverage": 1.0,
+        "instantaneous_score": 0.11058738299303818,
+        "temporal_score": 0.19171156496218683,
+        "decision": "LOW_INDICATION",
+        "override_triggered": false,
+        "alert_emitted": false,
+        "human_verification_required": false,
+        "association_uncertain": false,
+        "missing_evidence": {},
+        "explanation": [
+          "Experimental indication only; human verification required for review states"
+        ],
+        "processing_latency_ms": 0.4140000091865659
+      },
+      {
+        "scenario_id": "S23",
+        "algorithm": "M7",
+        "incident_id": "S23-incident",
+        "timestamp": 10.75,
+        "version": "0.1.0-experimental",
+        "raw_scores": {
+          "V": 0.15812490781539507,
+          "T": 0.10150932130597293,
+          "A": 0.08195196055990606,
+          "K": 0.1460642117999139
+        },
+        "effective_weights": {
+          "V": 0.35,
+          "T": 0.2,
+          "A": 0.2,
+          "K": 0.25
+        },
+        "reliability_scores": {
+          "V": 1.0,
+          "T": 1.0,
+          "A": 1.0,
+          "K": 1.0
+        },
+        "evidence_coverage": 1.0,
+        "instantaneous_score": 0.12855202705854255,
+        "temporal_score": 0.17774072463632878,
+        "decision": "LOW_INDICATION",
+        "override_triggered": false,
+        "alert_emitted": false,
+        "human_verification_required": false,
+        "association_uncertain": false,
+        "missing_evidence": {},
+        "explanation": [
+          "Experimental indication only; human verification required for review states"
+        ],
+        "processing_latency_ms": 0.3377000102773309
+      },
+      {
+        "scenario_id": "S23",
+        "algorithm": "M7",
+        "incident_id": "S23-incident",
+        "timestamp": 11.0,
+        "version": "0.1.0-experimental",
+        "raw_scores": {
+          "V": 0.11873761241023151,
+          "T": 0.1244569322032292,
+          "A": 0.1318512045571571,
+          "K": 0.08771776126405353
+        },
+        "effective_weights": {
+          "V": 0.35,
+          "T": 0.2,
+          "A": 0.2,
+          "K": 0.25
+        },
+        "reliability_scores": {
+          "V": 1.0,
+          "T": 1.0,
+          "A": 1.0,
+          "K": 1.0
+        },
+        "evidence_coverage": 1.0,
+        "instantaneous_score": 0.11474923201167167,
+        "temporal_score": 0.16380705579459126,
+        "decision": "LOW_INDICATION",
+        "override_triggered": false,
+        "alert_emitted": false,
+        "human_verification_required": false,
+        "association_uncertain": false,
+        "missing_evidence": {},
+        "explanation": [
+          "Experimental indication only; human verification required for review states"
+        ],
+        "processing_latency_ms": 0.33160002203658223
+      },
+      {
+        "scenario_id": "S23",
+        "algorithm": "M7",
+        "incident_id": "S23-incident",
+        "timestamp": 11.25,
+        "version": "0.1.0-experimental",
+        "raw_scores": {
+          "V": 0.1495136312872331,
+          "T": 0.11507668973335128,
+          "A": 0.14250946980135842,
+          "K": 0.08437826233455137
+        },
+        "effective_weights": {
+          "V": 0.35,
+          "T": 0.2,
+          "A": 0.2,
+          "K": 0.25
+        },
+        "reliability_scores": {
+          "V": 1.0,
+          "T": 1.0,
+          "A": 1.0,
+          "K": 1.0
+        },
+        "evidence_coverage": 1.0,
+        "instantaneous_score": 0.12494156844111137,
+        "temporal_score": 0.1552100404264533,
+        "decision": "LOW_INDICATION",
+        "override_triggered": false,
+        "alert_emitted": false,
+        "human_verification_required": false,
+        "association_uncertain": false,
+        "missing_evidence": {},
+        "explanation": [
+          "Experimental indication only; human verification required for review states"
+        ],
+        "processing_latency_ms": 0.35099999513477087
+      },
+      {
+        "scenario_id": "S23",
+        "algorithm": "M7",
+        "incident_id": "S23-incident",
+        "timestamp": 11.5,
+        "version": "0.1.0-experimental",
+        "raw_scores": {
+          "V": 0.1276336977631845,
+          "T": 0.1447979848654607,
+          "A": 0.11547711508962644,
+          "K": 0.15657114466712668
+        },
+        "effective_weights": {
+          "V": 0.35,
+          "T": 0.2,
+          "A": 0.2,
+          "K": 0.25
+        },
+        "reliability_scores": {
+          "V": 1.0,
+          "T": 1.0,
+          "A": 1.0,
+          "K": 1.0
+        },
+        "evidence_coverage": 1.0,
+        "instantaneous_score": 0.1358696003749137,
+        "temporal_score": 0.15093195023199832,
+        "decision": "LOW_INDICATION",
+        "override_triggered": false,
+        "alert_emitted": false,
+        "human_verification_required": false,
+        "association_uncertain": false,
+        "missing_evidence": {},
+        "explanation": [
+          "Experimental indication only; human verification required for review states"
+        ],
+        "processing_latency_ms": 0.3383000148460269
+      },
+      {
+        "scenario_id": "S23",
+        "algorithm": "M7",
+        "incident_id": "S23-incident",
+        "timestamp": 11.75,
+        "version": "0.1.0-experimental",
+        "raw_scores": {
+          "V": 0.12645865014078783,
+          "T": 0.14677788753477303,
+          "A": 0.0843419691232746,
+          "K": 0.15328907016786414
+        },
+        "effective_weights": {
+          "V": 0.35,
+          "T": 0.2,
+          "A": 0.2,
+          "K": 0.25
+        },
+        "reliability_scores": {
+          "V": 1.0,
+          "T": 1.0,
+          "A": 1.0,
+          "K": 1.0
+        },
+        "evidence_coverage": 1.0,
+        "instantaneous_score": 0.1288067664228513,
+        "temporal_score": 0.14603787689901376,
+        "decision": "LOW_INDICATION",
+        "override_triggered": false,
+        "alert_emitted": false,
+        "human_verification_required": false,
+        "association_uncertain": false,
+        "missing_evidence": {},
+        "explanation": [
+          "Experimental indication only; human verification required for review states"
+        ],
+        "processing_latency_ms": 0.33679994521662593
+      },
+      {
+        "scenario_id": "S23",
+        "algorithm": "M7",
+        "incident_id": "S23-incident",
+        "timestamp": 12.0,
+        "version": "0.1.0-experimental",
+        "raw_scores": {
+          "V": 0.08350404294570918,
+          "T": 0.086407494265435,
+          "A": 0.14415854085364177,
+          "K": 0.15247428899608417
+        },
+        "effective_weights": {
+          "V": 0.35,
+          "T": 0.2,
+          "A": 0.2,
+          "K": 0.25
+        },
+        "reliability_scores": {
+          "V": 1.0,
+          "T": 1.0,
+          "A": 1.0,
+          "K": 1.0
+        },
+        "evidence_coverage": 1.0,
+        "instantaneous_score": 0.11345819430383461,
+        "temporal_score": 0.13883127662117795,
+        "decision": "LOW_INDICATION",
+        "override_triggered": false,
+        "alert_emitted": false,
+        "human_verification_required": false,
+        "association_uncertain": false,
+        "missing_evidence": {},
+        "explanation": [
+          "Experimental indication only; human verification required for review states"
+        ],
+        "processing_latency_ms": 0.38410001434385777
+      }
+    ]
+  }
+]

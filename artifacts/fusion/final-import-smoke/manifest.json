@@ -1,0 +1,53 @@
+{
+  "command": "evaluate",
+  "seed": 2026,
+  "python": "3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "revision_before_result_commit": "f8f0a29b798c7ae885930458a2fde7190dfb2109",
+  "config": {
+    "weights": [
+      0.35,
+      0.2,
+      0.2,
+      0.25
+    ],
+    "thresholds": [
+      0.4,
+      0.6,
+      0.8
+    ],
+    "tau": 1.0,
+    "persistence": 0.5,
+    "hysteresis": 0.05,
+    "cooldown": 10.0,
+    "min_coverage": 0.25,
+    "min_reliability": 0.05,
+    "override_threshold": 0.95,
+    "override_reliability": 0.8,
+    "association_window": 1.0,
+    "max_age": 2.0,
+    "reset_after": 5.0,
+    "hierarchical": false,
+    "association": true,
+    "temporal": true,
+    "override": true,
+    "state_machine": true,
+    "adaptive": true
+  },
+  "algorithms": [
+    "M7"
+  ],
+  "synthetic_only": true,
+  "scenario_ids": [
+    "S23"
+  ],
+  "input_sha256": "5be314a31dc54e5c58a55e073f2c04b6cd4c27fae16bd2dae1e3e412c8f67d41",
+  "model_sha256": null,
+  "scenario_data_sha256": "376296707849cb5532bb9044e6c668b8c9dfdc79d46b3c688ad787c5e4cb1385",
+  "protocol": "Same-incident inclusive event interval; unmatched alerts are false alarms; negative opportunities are complete incident recordings. No parameter fitting.",
+  "timing": "perf_counter_ns around each update, tracemalloc enabled; CPU process/wall ratio is one-core utilization, memory is Python allocations, not process RSS.",
+  "plot_status": {
+    "status": "not requested"
+  },
+  "limitations": "Synthetic mathematical behavior only; not emergency recognition accuracy. PR threshold curves use peak event/window scores, separate from alert policy. No training, validation fitting, or real-data model selection performed."
+}

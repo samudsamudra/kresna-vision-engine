@@ -1,0 +1,2 @@
+algorithm,precision,recall,f1,false_positive_rate,false_negative_rate,false_alarms_per_hour,median_alert_latency_s,p95_alert_latency_s,duplicate_alert_rate,state_transitions_per_minute,median_recovery_s,execution_mean_ms,execution_p95_ms,cpu_one_core_percent,python_peak_traced_bytes,parameters
+M7,1.0,1.0,1.0,,0.0,0.0,0.0,0.0,0.0,15.0,1.75,0.3750510204081633,0.4580399999999997,141.94480277894175,72363,{}
