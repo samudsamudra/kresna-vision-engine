@@ -32,10 +32,13 @@ class StudioWindow(QMainWindow):
         self.setCentralWidget(root)
         layout = QVBoxLayout(root)
         layout.setContentsMargins(22, 18, 22, 18)
+        layout.setSpacing(10)
         title = QLabel('KRESNA  /  RESEARCH STUDIO')
         title.setObjectName('title')
         layout.addWidget(title)
-        layout.addWidget(QLabel('Vision experiments · Local processing · Human verification required'))
+        subtitle = QLabel('VISION RESEARCH  /  LOCAL PROCESSING  /  HUMAN VERIFICATION')
+        subtitle.setObjectName('subtitle')
+        layout.addWidget(subtitle)
         source_row = QHBoxLayout()
         self.source = QLineEdit()
         self.source.setPlaceholderText('Authorized RTSP URL, YouTube watch URL, or local MP4 path')
@@ -56,8 +59,10 @@ class StudioWindow(QMainWindow):
         splitter = QSplitter()
         splitter.addWidget(self.video)
         panel = QWidget()
+        panel.setObjectName('settings')
         panel.setMaximumWidth(340)
         form = QFormLayout(panel)
+        form.setVerticalSpacing(10)
         self.mode = QComboBox()
         self.mode.addItems(['behavior', 'pose', 'track', 'detect'])
         self.model = QLineEdit(str(model or 'yolo11n-pose.pt'))
@@ -90,9 +95,11 @@ class StudioWindow(QMainWindow):
         self.fusion_note = QLabel('Fusion package available · opt-in' if fusion_module else
                                  'Fusion unavailable on stable main. Supply a trusted experimental package at launch.')
         self.fusion_note.setWordWrap(True)
+        self.fusion_note.setObjectName('note')
         form.addRow(self.fusion_note)
         self.metrics = QLabel('FPS —   ·   Latency —\nObjects —   ·   Tracked —\nDevice —   ·   Source pixels —')
         self.metrics.setWordWrap(True)
+        self.metrics.setObjectName('metrics')
         form.addRow(self.metrics)
         self.indications = QLabel('Behavior / fusion indications: unavailable until observed.\nAudio and keywords: unavailable.')
         self.indications.setWordWrap(True)
@@ -106,8 +113,10 @@ class StudioWindow(QMainWindow):
         layout.addWidget(splitter, 1)
         buttons = QHBoxLayout()
         self.start = QPushButton('Start')
+        self.start.setObjectName('start')
         self.pause = QPushButton('Pause')
         self.stop = QPushButton('Stop')
+        self.stop.setObjectName('stop')
         self.replay = QPushButton('Replay')
         for button, callback in [(self.start, self.start_run), (self.pause, self.toggle_pause),
                                  (self.stop, self.stop_run), (self.replay, self.replay_run)]:
@@ -117,6 +126,7 @@ class StudioWindow(QMainWindow):
         layout.addLayout(buttons)
         self.status = QLabel('Ready · YouTube uses browser playback and a local MP4 fallback for inference.')
         self.status.setWordWrap(True)
+        self.status.setObjectName('status')
         layout.addWidget(self.status)
         self.timer = QTimer(self)
         self.timer.setInterval(33)
@@ -124,13 +134,50 @@ class StudioWindow(QMainWindow):
         self.timer.start()
         self.controls(False)
         self.setStyleSheet('''
-            QMainWindow, QWidget { background: #111923; color: #e5edf5; font-family: "Segoe UI"; font-size: 13px; }
-            QLabel#title { color: #78dcca; font-size: 21px; font-weight: 600; padding-bottom: 4px; }
-            QLabel#video { background: #080e15; border: 1px solid #2a3948; border-radius: 8px; color: #93a8bd; }
-            QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox { background: #1b2836; border: 1px solid #354859; padding: 7px; border-radius: 4px; }
-            QPushButton { background: #263d4e; border: 1px solid #365566; border-radius: 5px; padding: 9px 16px; }
-            QPushButton:hover { background: #315369; } QPushButton:disabled { color: #60717e; background: #18232d; }
-            QScrollArea { border: 0; } QToolTip { background: #263d4e; color: white; }
+            QMainWindow, QWidget {
+                background: #0b0b0b; color: #f5f5f5;
+                font-family: "Segoe UI"; font-size: 13px;
+                selection-background-color: #c62828; selection-color: #ffffff;
+            }
+            QLabel#title {
+                color: #ffffff; font-size: 22px; font-weight: 700;
+                border-left: 4px solid #e53935; padding: 2px 0 2px 12px;
+            }
+            QLabel#subtitle { color: #b5b5b5; font-size: 11px; font-weight: 600; padding: 2px 0 6px 16px; }
+            QLabel#video { background: #000000; border: 1px solid #292929; border-radius: 2px; color: #aaaaaa; }
+            QWidget#settings { border: none; }
+            QLabel#note, QLabel#status { color: #aaaaaa; font-size: 12px; }
+            QLabel#metrics { border-top: 1px solid #303030; padding-top: 12px; font-weight: 600; }
+            QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox {
+                background: #141414; color: #ffffff; border: 1px solid #373737;
+                padding: 8px; border-radius: 2px;
+            }
+            QLineEdit:focus, QComboBox:focus, QSpinBox:focus, QDoubleSpinBox:focus { border-color: #e53935; }
+            QComboBox::drop-down { background: #141414; border: none; border-left: 1px solid #373737; width: 22px; }
+            QComboBox QAbstractItemView { background: #141414; border: 1px solid #373737; selection-background-color: #c62828; }
+            QSpinBox::up-button, QSpinBox::down-button,
+            QDoubleSpinBox::up-button, QDoubleSpinBox::down-button { background: #202020; border: none; }
+            QPushButton {
+                background: #141414; color: #ffffff; border: 1px solid #424242;
+                border-radius: 2px; padding: 9px 16px; font-weight: 600;
+            }
+            QPushButton:hover { background: #202020; border-color: #ffffff; }
+            QPushButton:pressed { background: #303030; }
+            QPushButton#start { background: #c62828; border-color: #c62828; }
+            QPushButton#start:hover { background: #e53935; border-color: #e53935; }
+            QPushButton#stop { color: #ff6868; border-color: #943333; }
+            QPushButton#stop:hover { background: #291111; border-color: #e53935; }
+            QPushButton:disabled, QPushButton#start:disabled, QPushButton#stop:disabled {
+                color: #777777; background: #111111; border-color: #292929;
+            }
+            QLineEdit:disabled, QComboBox:disabled, QSpinBox:disabled, QDoubleSpinBox:disabled { color: #888888; }
+            QScrollArea { border: none; background: #0b0b0b; }
+            QSplitter::handle { background: #292929; width: 1px; }
+            QScrollBar:vertical { background: #111111; width: 8px; }
+            QScrollBar::handle:vertical { background: #444444; min-height: 24px; }
+            QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }
+            QScrollBar::add-page:vertical, QScrollBar::sub-page:vertical { background: #111111; }
+            QToolTip { background: #141414; color: #ffffff; border: 1px solid #e53935; padding: 5px; }
         ''')
 
     def controls(self, running):
