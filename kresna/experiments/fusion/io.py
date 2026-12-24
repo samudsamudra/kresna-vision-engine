@@ -15,9 +15,12 @@ def encode(scenario):
 def decode(row):
     bundles = tuple(EvidenceBundle(**{**bundle, 'evidence': tuple(
         Evidence(**entry) for entry in bundle['evidence'])}) for bundle in row['bundles'])
-    return Scenario(row['scenario_id'], row['name'], bundles,
-                    tuple(Event(**event) for event in row.get('events', [])),
-                    row.get('duration', 12.), row.get('synthetic', False))
+    scenario = Scenario(row['scenario_id'], row['name'], bundles,
+                        tuple(Event(**event) for event in row.get('events', [])),
+                        row.get('duration', 12.), row.get('synthetic', False))
+    from .evaluator import validate_annotations
+    validate_annotations(scenario)
+    return scenario
 
 
 def write_stream(path, scenarios):

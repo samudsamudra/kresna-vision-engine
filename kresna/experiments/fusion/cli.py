@@ -61,6 +61,8 @@ def run(args):
         scenarios = [s for s in scenarios if s.scenario_id in wanted]
     if not scenarios:
         raise ValueError('No scenarios selected')
+    if len({s.scenario_id for s in scenarios}) != len(scenarios):
+        raise ValueError('Scenario IDs must be unique')
     config_values = json.loads(args.config.read_text(encoding='utf-8-sig')) if args.config else {}
     if 'fusion' in config_values:
         # Invoking the laboratory is explicit opt-in; this does not enable live fusion.
@@ -128,5 +130,7 @@ def run(args):
         print(f"{result['algorithm']}: precision={result['precision']} recall={result['recall']} "
               f"false_alarms/h={result['false_alarms_per_hour']:.3f} "
               f"median_TTFA={result['median_alert_latency_s']}")
-    print(f'Results: {output} (synthetic proof of concept; no real-world effectiveness claim)')
+    label = ('synthetic proof of concept; no real-world effectiveness claim'
+             if manifest['synthetic_only'] else 'uncalibrated recorded-metadata evaluation')
+    print(f'Results: {output} ({label})')
     return 0
