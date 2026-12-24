@@ -29,11 +29,27 @@ STATES = ('LOW_INDICATION', 'OBSERVATION', 'REVIEW_REQUIRED', 'URGENT_REVIEW')
 
 
 class Engine:
-    def __init__(self, name, config=None, model=None):
+    def __init__(self, name, config=None, model=None, validators=None):
         self.name = name
         self.config = config or FusionConfig()
         self.incidents = {}
         self.model = model
+        self.validators = dict(validators or {})
+
+    def source_validated(self, evidence):
+        """Real sources need a registered source/modality validator.
+
+        The synthetic attestation path is restricted to explicit lab metadata.
+        Adapter exceptions fail closed and never trigger expedited review.
+        """
+        validator = self.validators.get((evidence.source_id, evidence.modality))
+        if validator is not None:
+            try:
+                return validator(evidence) is True
+            except Exception:
+                return False
+        return (evidence.source == 'synthetic' and evidence.model_version.startswith('synthetic')
+                and evidence.validated is True)
 
     def reset(self):
         self.incidents.clear()
@@ -45,7 +61,8 @@ class Engine:
     def update(self, bundle):
         start = perf_counter()
         c = self.config
-        if not bundle.incident_id or not number(bundle.timestamp) or bundle.timestamp < 0:
+        if (not isinstance(bundle.incident_id, str) or not bundle.incident_id
+                or not number(bundle.timestamp) or bundle.timestamp < 0):
             raise ValueError('Incident ID and finite timestamp required')
         r = FusionResult(self.name, bundle.incident_id, bundle.timestamp)
         state = self.incidents.setdefault(bundle.incident_id, Incident())
@@ -79,8 +96,11 @@ class Engine:
                 why = 'missing'
             elif not number(e.score) or not 0 <= e.score <= 1:
                 why = 'invalid score'
-            elif not e.source_id or not e.model_version or not e.source:
+            elif any(not isinstance(v, str) or not v for v in (e.source_id, e.model_version, e.source)):
                 why = 'missing provenance'
+            elif any(v is not None and (not isinstance(v, str) or not v)
+                     for v in (e.location, e.event_id, e.observation_id)):
+                why = 'invalid association metadata'
             elif e.timestamp > bundle.timestamp:
                 why = 'future timestamp'
             elif bundle.timestamp - e.timestamp >= c.max_age:
@@ -92,7 +112,7 @@ class Engine:
                 why = 'outside association window'
             elif c.association and (e.location is None or bundle.location is None) and e.event_id != bundle.incident_id:
                 why = 'uncertain localization; explicit event association required'
-            key = (m, e.source_id)
+            key = (m, e.source_id if isinstance(e.source_id, str) else '')
             previous = state.seen.get(key)
             if why is None and previous and (e.timestamp <= previous[0] or
                       (e.observation_id is not None and e.observation_id == previous[1])):
@@ -118,6 +138,8 @@ class Engine:
         if not valid or coverage == 0:
             r.explanation.append('No usable evidence; absence is not evidence of safety')
             r.explanation.extend(f'{m}: {reason}' for m, reason in r.missing_evidence.items())
+            state.candidate = state.level
+            state.candidate_at = bundle.timestamp
             return finish()
         adaptive = self.name in ('M5', 'M7') and c.adaptive
         effective = {m: weights[m] * (q if adaptive else 1) for m, (_, q) in valid.items()}
@@ -164,7 +186,7 @@ class Engine:
         override = False
         if self.name == 'M7' and c.override:
             for m, (e, q) in valid.items():
-                if (e.score >= c.override_threshold and q >= c.override_reliability and e.validated is True
+                if (e.score >= c.override_threshold and q >= c.override_reliability and self.source_validated(e)
                         and bundle.timestamp - e.timestamp <= c.association_window
                         and not r.association_uncertain
                         and bundle.timestamp - state.override_times.get(m, float('-inf')) >= c.cooldown):
@@ -201,14 +223,14 @@ class Engine:
         return finish()
 
 
-def make_algorithm(name, config=None, model=None):
+def make_algorithm(name, config=None, model=None, validators=None):
     name = name.upper()
     c = config or FusionConfig()
     if name.startswith('A') and len(name) == 2 and name[1].isdigit() and int(name[1]) <= 6:
         stage = int(name[1])
         engine = Engine('M7', replace(c, adaptive=stage >= 1, temporal=stage >= 2,
                        override=stage >= 3, state_machine=stage >= 4,
-                       hierarchical=stage >= 5, association=stage >= 6))
+                       hierarchical=stage >= 5, association=stage >= 6), validators=validators)
         original = engine.update
         def update(bundle):
             result = original(bundle)
@@ -219,7 +241,7 @@ def make_algorithm(name, config=None, model=None):
     if name == 'M6':
         if model is None:
             raise ValueError('M6 requires a separately trained logistic model; see logistic module')
-        return Engine(name, c, model)
+        return Engine(name, c, model, validators)
     if name not in ('M0', 'M1', 'M2', 'M3', 'M4', 'M5', 'M7'):
         raise ValueError('Unknown fusion algorithm')
-    return Engine(name, c)
+    return Engine(name, c, validators=validators)
